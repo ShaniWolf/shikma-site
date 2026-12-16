@@ -652,7 +652,7 @@ CARDS = [
 ]
 DATES = {U6: D6, U7: D7}
 # מאמרים שממתינים לאישור של שקמה: העמוד חי בכתובת שלו, בלי כרטיס כאן (ראו PENDING גם ב-patch_blog_visibility.py)
-PENDING = [U7]
+PENDING = []
 CARDS = [c for c in CARDS if c[0] not in PENDING]
 
 BLOG_T = 'הבלוג של שקמה דגרי: תכנים חינמיים להורים לגיל הרך'
