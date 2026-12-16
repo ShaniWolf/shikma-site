@@ -23,7 +23,7 @@ BLOG_PAGES = ['blog.html', 'kinaa-tzmudim.html', 'visut-regashi.html',
 
 # מאמרים שממתינים לאישור: נשארים עם noindex ומחוץ למפת האתר גם כש-LIVE=True.
 # אחרי אישור מרוקנים את הרשימה כאן וגם ב-page_blog.py, ומריצים את שניהם.
-PENDING = ['hardamot-tzmudim.html']
+PENDING = []
 
 NAV_LINK = '      <a href="blog.html">הבלוג</a>\n'
 F_LINK = '          <li><a href="blog.html">הבלוג</a></li>\n'
