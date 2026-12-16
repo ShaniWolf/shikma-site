@@ -19,7 +19,11 @@ LIVE = True
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 BLOG_PAGES = ['blog.html', 'kinaa-tzmudim.html', 'visut-regashi.html',
               'bitachon-atzmi.html', 'tiyugim.html', 'hitnahaguyot-tzmudim.html',
-              'maavarim-tzmudim.html']
+              'maavarim-tzmudim.html', 'hardamot-tzmudim.html']
+
+# מאמרים שממתינים לאישור: נשארים עם noindex ומחוץ למפת האתר גם כש-LIVE=True.
+# אחרי אישור מרוקנים את הרשימה כאן וגם ב-page_blog.py, ומריצים את שניהם.
+PENDING = ['hardamot-tzmudim.html']
 
 NAV_LINK = '      <a href="blog.html">הבלוג</a>\n'
 F_LINK = '          <li><a href="blog.html">הבלוג</a></li>\n'
@@ -42,11 +46,12 @@ for path in sorted(glob.glob(os.path.join(ROOT, '*.html'))):
     # ── תגית noindex: רק על עמודי הבלוג, רק כשהם מוסתרים ──
     if is_blog:
         has = NOINDEX.strip() in html
-        if not LIVE and not has:
+        show = LIVE and name not in PENDING
+        if not show and not has:
             html = html.replace('<meta charset="utf-8">\n',
                                 '<meta charset="utf-8">\n' + NOINDEX, 1)
             idx_n += 1
-        elif LIVE and has:
+        elif show and has:
             html = html.replace(NOINDEX, '', 1)
             idx_n += 1
 
@@ -94,9 +99,10 @@ before = sm
 for u in BLOG_PAGES:
     line = '  <url><loc>https://imale.co/%s</loc></url>\n' % u
     present = line in sm
-    if LIVE and not present:
+    show = LIVE and u not in PENDING
+    if show and not present:
         sm = sm.replace('</urlset>', line + '</urlset>')
-    elif not LIVE and present:
+    elif not show and present:
         sm = sm.replace(line, '')
 if sm != before:
     open(sm_path, 'w', encoding='utf-8').write(sm)
