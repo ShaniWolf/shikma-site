@@ -66,6 +66,13 @@ CSS = '''<style>
   .lp-how p{font-size:.86rem}
   .lp-how li:not(:last-child)::after{left:-13px;bottom:auto;top:50%;transform:translateY(-50%) rotate(45deg)}
 }
+.lp-worth{list-style:none;margin:18px 0 8px;padding:0;display:grid;grid-template-columns:1fr;gap:12px}
+.lp-worth li{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.lp-worth .ic{flex:none;width:58px;height:58px;border-radius:50%;background:var(--warm-soft);display:flex;align-items:center;justify-content:center}
+.lp-worth .ic svg{width:32px;height:32px}
+.lp-worth b{display:block;font-family:'Varela Round',sans-serif;font-weight:400;font-size:1.12rem;line-height:1.35;color:var(--ink)}
+.lp-worth div span{display:block;font-size:.93rem;line-height:1.45;color:var(--soft);margin-top:3px}
+@media(min-width:640px){.lp-worth{grid-template-columns:1fr 1fr;gap:14px}}
 .lp-bonus{position:relative;background:linear-gradient(160deg,#B4694E 0%,#8F4E37 100%);color:#fff;border-radius:24px;padding:56px 26px 26px;margin:66px 0 32px;text-align:center;box-shadow:0 18px 48px rgba(154,85,64,.28)}
 .lp-bonus .gift{position:absolute;top:-34px;left:50%;transform:translateX(-50%) rotate(-6deg);width:68px;height:68px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px -8px rgba(0,0,0,.35)}
 .lp-bonus .gift svg{width:36px;height:36px}
@@ -189,11 +196,16 @@ html += '''  <div class="lp-bonus rv">
   </div>
 ''' % (GIFT, card(TESTIMONIALS[2], P_CAP))
 
-html += csec('sun', 'כמה שווה לך', ul([
-  'לדעת מה לעשות קודם כששניהם צריכים אותך יחד, במקום עוד ערב של ניחושים, צעקות ואשמה',
-  'להפסיק לדחות את הגדול הצידה או להרגיש שאת לא נותנת מספיק לאף אחד',
-  'שיהיה לך מקום ברור לכל אחד מהם, וגם לך',
-  'לצאת מפגישת הפיצוח עם תוכנית כתובה לבית שלכם, לא עם עוד עצות כלליות']))
+# 26.12, לבקשת שני: ארבע אריחים קצרים עם אייקון במקום רשימת תבליטים. המילים של שקמה, מקוצרות. ממתין לאישורה.
+WORTH = [
+ ('tool', 'לדעת מה לעשות קודם', 'כששניהם צריכים אותך יחד'),
+ ('two', 'להפסיק לדחות את הגדול הצידה', 'או להרגיש שאת לא נותנת מספיק לאף אחד'),
+ ('hearts', 'מקום ברור לכל אחד מהם', 'וגם לך'),
+ ('list', 'תוכנית כתובה לבית שלכם', 'לא עוד עצות כלליות'),
+]
+html += '  <h2 class="lp-how-h">כמה שווה לך</h2>\n  <ul class="lp-worth">\n' + ''.join(
+    '    <li class="rv" style="--d:%s"><span class="ic">%s</span><div><b>%s</b><span>%s</span></div></li>\n' % ('%.2fs' % (i * .08), ICON[ic], t, d)
+    for i, (ic, t, d) in enumerate(WORTH)) + '  </ul>\n'
 
 html += '''  <div class="cnext rv lp-price" id="book">
     <h2>כמה עולה פגישת הפיצוח?</h2>
