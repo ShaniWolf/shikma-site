@@ -52,10 +52,22 @@ gtag('config', 'G-XQ1HEQR5HK');
 .lp-mid{display:flex;justify-content:center;margin:22px 0 6px}
 .lp-mid .polaroid{width:min(280px,74%)}
 .lp-one{max-width:440px;margin:26px auto 8px}
-.cpage .timeline.lp-tl{margin-top:20px}
-.cpage .timeline.lp-tl li:last-child{padding-bottom:4px}
-.cpage .timeline.lp-tl h3{font-size:1.08rem;line-height:1.5;margin:5px 0 6px}
-.cpage .timeline.lp-tl p{font-size:.97rem;line-height:1.75;margin:0 0 8px;max-width:54ch}
+.lp-how-h{text-align:center;margin:44px 0 6px}
+.lp-how{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:26px;justify-items:center}
+.lp-how li{position:relative;width:100%;max-width:340px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:46px 18px 20px;margin-top:40px;text-align:center}
+.lp-how .ic{position:absolute;top:-36px;left:50%;transform:translateX(-50%);width:72px;height:72px;border-radius:50%;background:var(--warm-soft);border:4px solid var(--paper);display:flex;align-items:center;justify-content:center}
+.lp-how .ic svg{width:38px;height:38px}
+.lp-how .n{position:absolute;top:-40px;left:calc(50% + 18px);width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-family:'Varela Round',sans-serif;font-size:.95rem;display:flex;align-items:center;justify-content:center;border:3px solid var(--paper)}
+.lp-how h3{font-size:1.12rem;line-height:1.35;margin:0 0 6px}
+.lp-how p{font-size:.95rem;line-height:1.5;color:var(--soft);margin:0}
+.lp-how li:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-22px;width:12px;height:12px;border-left:3px solid var(--warm);border-bottom:3px solid var(--warm);border-radius:2px;transform:translateX(-50%) rotate(-45deg);opacity:.75}
+@media(min-width:640px){
+  .lp-how{grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch}
+  .lp-how li{max-width:none;padding:46px 10px 18px;margin-top:36px}
+  .lp-how h3{font-size:1rem}
+  .lp-how p{font-size:.86rem}
+  .lp-how li:not(:last-child)::after{left:-13px;bottom:auto;top:50%;transform:translateY(-50%) rotate(45deg)}
+}
 .lp-bonus{position:relative;background:linear-gradient(160deg,#B4694E 0%,#8F4E37 100%);color:#fff;border-radius:24px;padding:56px 26px 26px;margin:66px 0 32px;text-align:center;box-shadow:0 18px 48px rgba(154,85,64,.28)}
 .lp-bonus .gift{position:absolute;top:-34px;left:50%;transform:translateX(-50%) rotate(-6deg);width:68px;height:68px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px -8px rgba(0,0,0,.35)}
 .lp-bonus .gift svg{width:36px;height:36px}
@@ -157,15 +169,13 @@ gtag('config', 'G-XQ1HEQR5HK');
     <p>אם את רוצה שמישהי תסתכל על הבית שלך, על הילדים שלך ועל הרגע שהכי קשה לך, ותפצח איתך מה לעשות שם, צעד צעד.</p>
     <p>ואם את מחפשת פתרון קסם שיעלים בכי וריבים לגמרי, זה לא כאן. כאן בונים בית רגוע יותר, צעד אחד בכל פעם.</p>
   </div>
-  <div class="csec rv">
-    <div class="chead"><span class="si"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="11" width="32" height="29" rx="6" fill="#F6E9E1"/><rect x="8" y="11" width="32" height="9" rx="6" fill="#B4694E"/><rect x="14" y="6" width="3.4" height="9" rx="1.7" fill="#7A8B6F"/><rect x="30.6" y="6" width="3.4" height="9" rx="1.7" fill="#7A8B6F"/><path class="an-pop" style="transform-origin:24px 30px" d="M18 30l4 4 8-8" fill="none" stroke="#7A8B6F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="tx"><h2>איך זה עובד?</h2></div></div>
-    <ol class="timeline lp-tl">
-      <li><h3>ממלאת טופס קצר כאן בדף</h3><p>שם, טלפון, מייל, ובחירה איך נפגשים: בזום, או שאני מגיעה אליכם הביתה באזור המרכז.</p></li>
-      <li><h3>עוברת לתשלום מאובטח של 450 ₪</h3><p>התשלום לפני בחירת השעה שומר לך מקום ויוצר מחויבות, כדי שהשעה תישמר רק למי שבאמת קבעה.</p></li>
-      <li><h3>מיד אחרי התשלום תקבלי במייל שאלון מקדים קצר וקישור לבחירת שעה ביומן</h3><p>בשאלון תכתבי מה הכי קשה לך עכשיו בבית, מתי זה קורה, מה כבר ניסית לעשות, האם נפגשים בזום או שאני מגיעה אליכם, והאם בן הזוג יהיה נוכח בפגישה.</p><p>ככה אבין לעומק מה קורה אצלכם, ונבחר מראש את הנושא שהכי חשוב לפצח, כדי שבפגישת הפיצוח לא נתפזר על הכול ונתמקד בדבר שהכי יעזור לך בבית.</p></li>
-      <li><h3>בפגישת הפיצוח, שעה וחצי 1:1 איתי</h3><p>נפצח מה כל ילד צריך ונבנה תוכנית שמתאימה לבית שלכם. מתחילות מהרגע שהכי קשה לך, לא צריך ללמוד הכול בבת אחת.</p><p>הפגישה בזום או אצלכם בבית באזור המרכז, מה שנוח לכם.</p></li>
-    </ol>
-  </div>
+  <h2 class="lp-how-h">איך זה עובד?</h2>
+  <ol class="lp-how">
+    <li class="rv" style="--d:0.00s"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="8" width="28" height="34" rx="5" fill="#F6E9E1"/><rect x="17" y="16" width="14" height="3.2" rx="1.6" fill="#B4694E"/><rect x="17" y="23" width="14" height="3.2" rx="1.6" fill="#B4694E"/><rect x="17" y="30" width="9" height="3.2" rx="1.6" fill="#7A8B6F"/><rect x="18" y="4" width="12" height="7" rx="2.5" fill="#7A8B6F"/></svg></span><span class="n">1</span><h3>ממלאת טופס קצר</h3><p>שם, טלפון, מייל, ואיך נפגשים</p></li>
+    <li class="rv" style="--d:0.08s"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="25" rx="5" fill="#B4694E"/><rect x="6" y="18" width="36" height="5" fill="#F6E9E1"/><rect x="11" y="28" width="11" height="3.4" rx="1.7" fill="#F6E9E1"/></svg></span><span class="n">2</span><h3>תשלום מאובטח של 450 ₪</h3><p>שומר לך מקום</p></li>
+    <li class="rv" style="--d:0.16s"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="11" width="36" height="27" rx="5" fill="#B4694E"/><path d="M9 15l15 12 15-12" fill="none" stroke="#F6E9E1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="n">3</span><h3>שאלון מקדים קצר וקישור ליומן</h3><p>מיד אחרי התשלום, במייל</p></li>
+    <li class="rv" style="--d:0.24s"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 21c-.4 0-.8-.15-1.1-.44C6.7 16.9 3 13.6 3 9.9 3 6.9 5.3 4.6 8.2 4.6c1.5 0 2.9.66 3.8 1.72.9-1.06 2.3-1.72 3.8-1.72 2.9 0 5.2 2.3 5.2 5.3 0 3.7-3.7 7-7.9 10.66-.3.29-.7.44-1.1.44z" fill="#B4694E" transform="translate(3.5 6) scale(1.18)"/><path d="M12 21c-.4 0-.8-.15-1.1-.44C6.7 16.9 3 13.6 3 9.9 3 6.9 5.3 4.6 8.2 4.6c1.5 0 2.9.66 3.8 1.72.9-1.06 2.3-1.72 3.8-1.72 2.9 0 5.2 2.3 5.2 5.3 0 3.7-3.7 7-7.9 10.66-.3.29-.7.44-1.1.44z" fill="#7A8B6F" stroke="#F6E9E1" stroke-width="2.4" transform="translate(23.5 21) scale(.78)"/></svg></span><span class="n">4</span><h3>פגישת הפיצוח</h3><p>שעה וחצי 1:1 איתי, בזום או אצלכם בבית</p></li>
+  </ol>
   <div class="lp-bonus rv">
     <span class="gift"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="20" width="34" height="21" rx="4" fill="#B4694E"/><rect x="4" y="13" width="40" height="9" rx="3" fill="#8F4E37"/><rect x="21" y="13" width="6" height="28" fill="#F6E9E1"/><path d="M24 13c-3-7-12-7-11-1 .6 3 6 2 11 1zm0 0c3-7 12-7 11-1-.6 3-6 2-11 1z" fill="none" stroke="#7A8B6F" stroke-width="3" stroke-linejoin="round"/></svg></span>
     <h2>בונוס מטורף כבר אחרי פגישת הפיצוח :)</h2>

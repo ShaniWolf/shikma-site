@@ -50,10 +50,22 @@ CSS = '''<style>
 .lp-mid{display:flex;justify-content:center;margin:22px 0 6px}
 .lp-mid .polaroid{width:min(280px,74%)}
 .lp-one{max-width:440px;margin:26px auto 8px}
-.cpage .timeline.lp-tl{margin-top:20px}
-.cpage .timeline.lp-tl li:last-child{padding-bottom:4px}
-.cpage .timeline.lp-tl h3{font-size:1.08rem;line-height:1.5;margin:5px 0 6px}
-.cpage .timeline.lp-tl p{font-size:.97rem;line-height:1.75;margin:0 0 8px;max-width:54ch}
+.lp-how-h{text-align:center;margin:44px 0 6px}
+.lp-how{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:26px;justify-items:center}
+.lp-how li{position:relative;width:100%;max-width:340px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:46px 18px 20px;margin-top:40px;text-align:center}
+.lp-how .ic{position:absolute;top:-36px;left:50%;transform:translateX(-50%);width:72px;height:72px;border-radius:50%;background:var(--warm-soft);border:4px solid var(--paper);display:flex;align-items:center;justify-content:center}
+.lp-how .ic svg{width:38px;height:38px}
+.lp-how .n{position:absolute;top:-40px;left:calc(50% + 18px);width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-family:'Varela Round',sans-serif;font-size:.95rem;display:flex;align-items:center;justify-content:center;border:3px solid var(--paper)}
+.lp-how h3{font-size:1.12rem;line-height:1.35;margin:0 0 6px}
+.lp-how p{font-size:.95rem;line-height:1.5;color:var(--soft);margin:0}
+.lp-how li:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-22px;width:12px;height:12px;border-left:3px solid var(--warm);border-bottom:3px solid var(--warm);border-radius:2px;transform:translateX(-50%) rotate(-45deg);opacity:.75}
+@media(min-width:640px){
+  .lp-how{grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch}
+  .lp-how li{max-width:none;padding:46px 10px 18px;margin-top:36px}
+  .lp-how h3{font-size:1rem}
+  .lp-how p{font-size:.86rem}
+  .lp-how li:not(:last-child)::after{left:-13px;bottom:auto;top:50%;transform:translateY(-50%) rotate(45deg)}
+}
 .lp-bonus{position:relative;background:linear-gradient(160deg,#B4694E 0%,#8F4E37 100%);color:#fff;border-radius:24px;padding:56px 26px 26px;margin:66px 0 32px;text-align:center;box-shadow:0 18px 48px rgba(154,85,64,.28)}
 .lp-bonus .gift{position:absolute;top:-34px;left:50%;transform:translateX(-50%) rotate(-6deg);width:68px;height:68px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px -8px rgba(0,0,0,.35)}
 .lp-bonus .gift svg{width:36px;height:36px}
@@ -149,15 +161,19 @@ html += csec('chat', 'איך תדעי שפגישת הפיצוח מתאימה ל�
   'אם את רוצה שמישהי תסתכל על הבית שלך, על הילדים שלך ועל הרגע שהכי קשה לך, ותפצח איתך מה לעשות שם, צעד צעד.',
   'ואם את מחפשת פתרון קסם שיעלים בכי וריבים לגמרי, זה לא כאן. כאן בונים בית רגוע יותר, צעד אחד בכל פעם.'))
 
-# כל שלב: הפתיחה של המשפט של שקמה ככותרת, וההמשך שלו מתחת. המילים שלה, בלי שינוי.
+# 26.12, לבקשת שני: גרסה קצרה ואינפוגרפית במקום ארבע הפסקאות הארוכות מהאפיון. המילים נלקחו מהטקסט של שקמה,
+# רק קוצרו. הפירוט המלא נשאר בשאלה ״איך קובעים שעה?״ בשאלות הנפוצות. ממתין לאישור שקמה על הקיצור.
+I_CARD = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="25" rx="5" fill="#B4694E"/><rect x="6" y="18" width="36" height="5" fill="#F6E9E1"/><rect x="11" y="28" width="11" height="3.4" rx="1.7" fill="#F6E9E1"/></svg>'
+I_MAIL = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="11" width="36" height="27" rx="5" fill="#B4694E"/><path d="M9 15l15 12 15-12" fill="none" stroke="#F6E9E1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 STEPS = [
- ('ממלאת טופס קצר כאן בדף', 'שם, טלפון, מייל, ובחירה איך נפגשים: בזום, או שאני מגיעה אליכם הביתה באזור המרכז.'),
- ('עוברת לתשלום מאובטח של 450 ₪', 'התשלום לפני בחירת השעה שומר לך מקום ויוצר מחויבות, כדי שהשעה תישמר רק למי שבאמת קבעה.'),
- ('מיד אחרי התשלום תקבלי במייל שאלון מקדים קצר וקישור לבחירת שעה ביומן', 'בשאלון תכתבי מה הכי קשה לך עכשיו בבית, מתי זה קורה, מה כבר ניסית לעשות, האם נפגשים בזום או שאני מגיעה אליכם, והאם בן הזוג יהיה נוכח בפגישה.</p><p>ככה אבין לעומק מה קורה אצלכם, ונבחר מראש את הנושא שהכי חשוב לפצח, כדי שבפגישת הפיצוח לא נתפזר על הכול ונתמקד בדבר שהכי יעזור לך בבית.'),
- ('בפגישת הפיצוח, שעה וחצי 1:1 איתי', 'נפצח מה כל ילד צריך ונבנה תוכנית שמתאימה לבית שלכם. מתחילות מהרגע שהכי קשה לך, לא צריך ללמוד הכול בבת אחת.</p><p>הפגישה בזום או אצלכם בבית באזור המרכז, מה שנוח לכם.'),
+ (ICON['list'], 'ממלאת טופס קצר', 'שם, טלפון, מייל, ואיך נפגשים'),
+ (I_CARD, 'תשלום מאובטח של 450 ₪', 'שומר לך מקום'),
+ (I_MAIL, 'שאלון מקדים קצר וקישור ליומן', 'מיד אחרי התשלום, במייל'),
+ (ICON['hearts'], 'פגישת הפיצוח', 'שעה וחצי 1:1 איתי, בזום או אצלכם בבית'),
 ]
-html += csec('calendar', 'איך זה עובד?', '    <ol class="timeline lp-tl">\n' + ''.join(
-    '      <li><h3>%s</h3><p>%s</p></li>\n' % x for x in STEPS) + '    </ol>\n')
+html += '  <h2 class="lp-how-h">איך זה עובד?</h2>\n  <ol class="lp-how">\n' + ''.join(
+    '    <li class="rv" style="--d:%s"><span class="ic">%s</span><span class="n">%d</span><h3>%s</h3><p>%s</p></li>\n' % ('%.2fs' % (i * .08), ic, i + 1, t, d)
+    for i, (ic, t, d) in enumerate(STEPS)) + '  </ol>\n'
 
 html += '''  <div class="lp-bonus rv">
     <span class="gift">%s</span>
