@@ -66,6 +66,8 @@ CSS = '''<style>
   .lp-how p{font-size:.86rem}
   .lp-how li:not(:last-child)::after{left:-13px;bottom:auto;top:50%;transform:translateY(-50%) rotate(45deg)}
 }
+.lp-pair{display:grid;grid-template-columns:1fr;gap:16px;margin:18px 0 6px;align-items:start}
+@media(min-width:640px){.lp-pair{grid-template-columns:1fr 1fr}}
 .lp-worth{list-style:none;margin:18px 0 8px;padding:0;display:grid;grid-template-columns:1fr;gap:12px}
 .lp-worth li{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
 .lp-worth .ic{flex:none;width:58px;height:58px;border-radius:50%;background:var(--warm-soft);display:flex;align-items:center;justify-content:center}
@@ -231,8 +233,9 @@ html += '''  <div class="cnext rv lp-price" id="book">
   </div>
 ''' % (PAY_URL, BTN)
 
-html += '  <h2 style="margin-top:34px">אימהות שכבר פיצחו איתי</h2>\n' + carousel(
-    [card(TESTIMONIALS[i], P_CAP, d) for i, d in ((1, ''), (3, '.08s'), (0, '.16s'), (2, '.24s'))], 'אימהות מספרות על פגישת הפיצוח') + cta()
+# רק שתי ההמלצות שלא הופיעו קודם בדף (שני, 26.12: בלי חזרות). שתיים זה מעט לקרוסלה, לכן הן זו לצד זו.
+html += '  <h2 style="margin-top:34px">אימהות שכבר פיצחו איתי</h2>\n  <div class="lp-pair">\n' + ''.join(
+    card(TESTIMONIALS[i], P_CAP, d) for i, d in ((1, ''), (3, '.08s'))) + '  </div>\n' + cta()
 
 html += faq(FAQ)
 
