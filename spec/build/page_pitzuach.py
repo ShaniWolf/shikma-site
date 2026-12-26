@@ -3,7 +3,7 @@
 
 המקור: האפיון של שקמה בסוף המסמך ״קמפיין ווצאפ אמאל'ה צמודים — פגישות אישיות״
 (Drive 128gREe-ZB6_dDT13remSnXpu-bJlfdlm). כל הטקסט שלה, מילה במילה.
-עמודה אחת, בלי תפריט ובלי קישורים החוצה. כפתור אחד שחוזר 3 פעמים, וואטסאפ קטן פעם אחת בסוף.
+עמודה אחת. האפיון ביקש בלי תפריט ובלי קישורים החוצה; שני ביקשה ב-26.12 תפריט עליון ופוטר כמו בשאר העמודים. כפתור אחד שחוזר 3 פעמים, וואטסאפ קטן פעם אחת בסוף.
 
 הטופס שומר את הפרטים ב-MailerLite (טופס 207922803447432735 -> קבוצה ״התחילו קביעה: פגישת פיצוח״
 207922799581332904, שדה pitzuach_meeting) ואז מעביר לתשלום ב-pay360.
@@ -105,8 +105,8 @@ if not LIVE:
     html = html.replace('<title>', '<meta name="robots" content="noindex, nofollow">\n<title>', 1)
 html = html.replace('</head>', CSS + '</head>', 1)
 
+html += header()
 html += '<div class="wrap" id="main">\n'
-html += '  <div class="lp-top"><span class="logo">%s אמאל׳ה צמודים</span></div>\n' % HEART
 html += '''  <div class="lp-hero">
     <h1>פגישת פיצוח</h1>
     <p class="lp-sub">שעה וחצי 1:1 שבה נפצח יחד את הרגע שהכי קשה לך בבית עם הצמודים, ותצאי עם תוכנית ברורה מה לעשות קודם</p>
@@ -227,9 +227,9 @@ html += '''  <div class="cnext rv lp-close">
       <a href="%s" target="_blank" rel="noopener">%s יש לי שאלה</a>
     </div>
   </div>
-  <p class="lp-legal"><a href="terms.html">תנאי השימוש, הרכישה והביטולים</a> · <a href="privacy.html">מדיניות הפרטיות</a> · <a href="accessibility.html">הצהרת נגישות</a></p>
 </div>
 ''' % (pola('shk-sunset', 'שקמה דגרי מחזיקה את יובל ותום בפארק'), BTN, WA_Q, WA_SVG)
+html += footer()
 
 html += '''
 <script>
@@ -262,7 +262,6 @@ html += '''
   });
 })();
 </script>
-</body>
-</html>
 ''' % ML_FORM
+html += CLICK_JS
 write('pitzuach.html', html)
