@@ -12,6 +12,11 @@ PAY_FULL = 'https://pay360.isracard.co.il/CustomerPayment/GenericURL?SaleId=5d6c
 LAUNCH = False
 PAY, PRICE = (PAY_LAUNCH, '99') if LAUNCH else (PAY_FULL, '149')
 PRICE_HTML = ('<s style="opacity:.55;font-size:.6em">149 ₪</s> 99 ₪' if LAUNCH else '149 ₪')
+# הטבת סוף שנה 26.12 עד 31.12.2026 (patch_price_yearend.py): 89 ₪ במקום 149 מחוק. ב-1.1.2027 עוברים ל-197 ₪.
+YEAREND = True
+if YEAREND:
+    PAY, PRICE = 'https://pay360.isracard.co.il/CustomerPayment/GenericURL?SaleId=2363e78d-d0f6-5daf-bb86-f74a213c9661', '89'
+    PRICE_HTML = '89 ₪ <span style="font-size:.55em;opacity:.7;white-space:nowrap">במקום <s>149 ₪</s></span>'
 TERMS = '<p class="btn-note">בלחיצה על כפתור הרכישה אתם מאשרים שקראתם והסכמתם ל<a href="terms.html">תנאי השימוש, הרכישה, האספקה והביטולים</a> ול<a href="privacy.html">מדיניות הפרטיות</a>.</p>'
 
 FAQ = [
