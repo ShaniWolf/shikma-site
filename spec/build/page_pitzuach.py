@@ -1,0 +1,253 @@
+# -*- coding: utf-8 -*-
+"""דף נחיתה ״פגישת פיצוח״ (26.12.2026) -> pitzuach.html
+
+המקור: האפיון של שקמה בסוף המסמך ״קמפיין ווצאפ אמאל'ה צמודים — פגישות אישיות״
+(Drive 128gREe-ZB6_dDT13remSnXpu-bJlfdlm). כל הטקסט שלה, מילה במילה.
+עמודה אחת, בלי תפריט ובלי קישורים החוצה. כפתור אחד שחוזר 3 פעמים, וואטסאפ קטן פעם אחת בסוף.
+
+הטופס שומר את הפרטים ב-MailerLite (טופס 207922803447432735 -> קבוצה ״התחילו קביעה: פגישת פיצוח״
+207922799581332904, שדה pitzuach_meeting) ואז מעביר לתשלום ב-pay360.
+
+LIVE=False: הדף מוסתר (noindex, לא מקושר משום מקום) עד ששקמה מאשרת.
+חסר משקמה: צילומי המלצות של אימהות שהיו בפגישת פיצוח (TESTIMONIALS ריק, ולכן החלקים האלה לא מוצגים).
+"""
+from common import *
+
+LIVE = False
+PAY_URL = 'https://pay360.isracard.co.il/CustomerPayment/GenericURL?SaleId=1098a137-ce01-eb9b-27b8-732ecb1bdf32'
+ML_FORM = '207922803447432735'
+WA_Q = 'https://wa.me/972528594469?text=%D7%94%D7%99%D7%99%20%D7%A9%D7%A7%D7%9E%D7%94%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94%20%D7%9C%D7%92%D7%91%D7%99%20%D7%A4%D7%92%D7%99%D7%A9%D7%AA%20%D7%94%D7%A4%D7%99%D7%A6%D7%95%D7%97%20%D7%90%D7%99%D7%AA%D7%9A'
+BTN = 'אני רוצה לקבוע פגישת פיצוח'
+# צילומי המלצות של פגישת פיצוח: (קובץ, טקסט חלופי). הראשון מוצג גם מוקדם, אחרי ״הסיפור שלי״. עד שלושה.
+TESTIMONIALS = []
+
+TITLE = 'פגישת פיצוח עם שקמה דגרי | שעה וחצי 1:1 להורים לצמודים'
+DESC = 'שעה וחצי 1:1 שבה נפצח יחד את הרגע שהכי קשה לך בבית עם הצמודים, ותצאי עם תוכנית ברורה מה לעשות קודם.'
+
+FAQ = [
+ ('איך נפגשים לפגישת הפיצוח?', 'בזום, או שאני מגיעה אליכם הביתה באזור המרכז, מה שנוח לכם. בוחרת בטופס ובשאלון המקדים.'),
+ ('בן הזוג יכול להיות בפגישה?', 'כן, ואפילו מומלץ שגם הוא יהיה נוכח בפגישה. מציינת בשאלון המקדים אם הוא יהיה נוכח.'),
+ ('מה אם אני לא יודעת מה הנושא?', 'בדיוק בשביל זה יש שאלון מקדים לפני פגישת הפיצוח. תכתבי שם מה קורה בבית, ואני אבין מזה על מה הכי חשוב לעבוד, כדי שלא נתפזר בפגישת הפיצוח ונפצח את הדבר שהכי יעזור לך.'),
+ ('זה מתאים גם אם הקטן רק נולד?', 'כן, בעיקר מהלידה של הצעיר עד בערך גיל 4.'),
+ ('כמה זמן פגישת הפיצוח?', 'שעה וחצי, אחת על אחת איתי.'),
+ ('איך קובעים שעה?', 'ממלאת טופס קצר כאן, עוברת לתשלום של 450 ₪, ואז מקבלת במייל שאלון מקדים וקישור לבחירת שעה ביומן. ככה השעה נשמרת רק למי שבאמת קבעה.'),
+]
+
+CSS = '''<style>
+.lp{max-width:640px;margin:0 auto;padding:26px 20px 40px}
+.lp-logo{display:flex;align-items:center;justify-content:center;gap:7px;font-family:'Varela Round',sans-serif;color:var(--warm-deep);font-size:1rem;margin-bottom:22px}
+.lp h1{font-size:clamp(2.7rem,13vw,4.2rem);line-height:1.05;text-align:center;margin:0 0 14px}
+.lp .sub{font-family:'Varela Round',sans-serif;font-size:1.22rem;line-height:1.55;text-align:center;color:var(--ink);margin:0 auto 24px;max-width:520px}
+.lp picture{display:block;margin:26px 0}
+.lp-img{display:block;width:100%;height:auto;border-radius:20px;aspect-ratio:1/1;object-fit:cover;box-shadow:none;border:0;padding:0;background:none}
+.lp h2{font-size:1.65rem;line-height:1.3;margin:54px 0 16px}
+.lp p{font-size:1.08rem;line-height:1.85;margin:0 0 20px}
+.lp .dream p{margin-bottom:26px}
+.lp ul.pl{list-style:none;padding:0;margin:0 0 8px}
+.lp ul.pl li{text-align:right;position:relative;padding-inline-start:22px;margin:0 0 15px;font-size:1.08rem;line-height:1.7}
+.lp ul.pl li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--warm)}
+.lp ol.steps{list-style:none;padding:0;margin:0;counter-reset:st}
+.lp ol.steps li{text-align:right;position:relative;padding-inline-start:52px;margin:0 0 30px;counter-increment:st;font-size:1.05rem;line-height:1.85}
+.lp ol.steps li::before{content:counter(st);position:absolute;inset-inline-start:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;font-family:'Varela Round',sans-serif;display:flex;align-items:center;justify-content:center}
+.lp-bonus{background:var(--warm-soft);border:1px solid #EBD9CC;border-radius:22px;padding:30px 22px 14px;margin:54px 0 0;text-align:center}
+.lp-bonus h2{margin:0 0 10px;font-size:1.2rem;color:var(--warm-deep)}
+.lp-bonus .big{font-family:'Varela Round',sans-serif;font-size:2rem;line-height:1.25;color:var(--ink);margin:0 0 20px}
+.lp-price{text-align:center;margin-top:54px;scroll-margin-top:16px}
+.lp-price h2{margin-top:0}
+.lp-price .big{font-family:'Varela Round',sans-serif;font-size:3rem;line-height:1.2;color:var(--warm-deep);margin:0 0 14px}
+.lp-cta{display:block;width:100%;max-width:420px;margin:30px auto;padding:18px 20px;border:0;border-radius:999px;background:var(--warm);color:#fff;font-family:'Rubik',sans-serif;font-size:1.12rem;font-weight:500;text-align:center;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
+.lp-cta:hover{background:var(--warm-deep);transform:translateY(-2px)}
+.lp-cta[disabled]{opacity:.6;cursor:default;transform:none}
+.lp-form{max-width:420px;margin:24px auto 0;text-align:right}
+.lp-form label.fl{display:block;font-size:.9rem;color:var(--soft);margin:0 0 5px}
+.lp-form input[type=text],.lp-form input[type=tel],.lp-form input[type=email]{width:100%;box-sizing:border-box;padding:14px 16px;border:1px solid #DCCFBD;border-radius:14px;font:inherit;font-size:1rem;background:#fff;margin:0 0 14px}
+.lp-form input:focus{outline:none;border-color:var(--warm);box-shadow:0 0 0 3px var(--warm-soft)}
+.lp-form fieldset{border:0;padding:0;margin:4px 0 12px}
+.lp-form legend{font-size:.9rem;color:var(--soft);padding:0;margin:0 0 7px}
+.lp-form .opt{display:flex;gap:10px;align-items:center;padding:13px 16px;border:1px solid #DCCFBD;border-radius:14px;background:#fff;margin:0 0 9px;cursor:pointer;font-size:1rem}
+.lp-form .chk{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;line-height:1.6;color:var(--soft);margin:10px 0 0;cursor:pointer}
+.lp-form .lp-cta{margin:18px auto 12px}
+.lp-form .err{color:#A33C2B;font-size:.9rem;margin:0 0 8px;min-height:1px;text-align:center}
+.lp-form .after{font-size:.9rem;line-height:1.7;color:var(--soft);text-align:center;margin:0}
+.lp-shot{display:block;width:100%;max-width:420px;margin:26px auto;border-radius:16px;border:1px solid #ECE2D2}
+.lp .faq{margin-top:6px}
+.lp-sign{font-family:'Varela Round',sans-serif;font-size:1.15rem}
+.lp-wa{text-align:center;margin-top:34px}
+.lp-wa p{font-size:.98rem;color:var(--soft);margin:0 0 12px}
+.lp-wa a{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border:1px solid #25D366;border-radius:999px;color:#128C4B;font-size:.95rem;text-decoration:none;background:#fff}
+.lp-wa a svg{width:18px;height:18px;fill:currentColor}
+.lp-legal{text-align:center;font-size:.78rem;color:var(--soft);margin:44px 0 0}
+.lp-legal a{color:var(--soft)}
+</style>
+'''
+
+def img(name, alt, cls='', eager=False):
+    return ('<picture><source type="image/webp" srcset="assets/photos/%s-420.webp 420w, assets/photos/%s-800.webp 800w" sizes="(max-width:680px) 92vw, 600px">'
+            '<img class="lp-img %s" src="assets/photos/%s-800.jpg" alt="%s" width="800" height="800"%s></picture>\n'
+            ) % (name, name, cls, name, esc(alt), '' if eager else ' loading="lazy"')
+
+def P(*xs):
+    return ''.join('  <p>%s</p>\n' % x for x in xs)
+
+def UL(xs):
+    return '  <ul class="pl">\n%s  </ul>\n' % ''.join('    <li>%s</li>\n' % x for x in xs)
+
+def cta():
+    return '  <a class="lp-cta" href="#book">%s</a>\n' % BTN
+
+def shot(t):
+    return '  <img class="lp-shot" src="%s" alt="%s" loading="lazy">\n' % (t[0], esc(t[1]))
+
+html = head(TITLE, DESC, 'pitzuach.html', body_class='cpage')
+if not LIVE:
+    html = html.replace('<title>', '<meta name="robots" content="noindex, nofollow">\n<title>', 1)
+html = html.replace('</head>', CSS + '</head>', 1)
+
+html += '<main class="lp" id="main">\n'
+html += '  <div class="lp-logo">%s אמאל׳ה צמודים</div>\n' % HEART
+html += '  <h1>פגישת פיצוח</h1>\n'
+html += '  <p class="sub">שעה וחצי 1:1 שבה נפצח יחד את הרגע שהכי קשה לך בבית עם הצמודים, ותצאי עם תוכנית ברורה מה לעשות קודם</p>\n'
+html += img('shk-sofa', 'שקמה דגרי יושבת על השטיח בסלון עם יובל ותום', eager=True)
+html += '  <div class="dream">\n' + P(
+  'דמייני ערב אחד בבית שבו שניהם צריכים אותך, ואת לא עומדת באמצע ולא יודעת למי לגשת קודם.',
+  'אחד על הידיים, השני לידך, ואת יודעת מה לעשות קודם, מה להגיד לכל אחד, ואיך לא להשאיר אף אחד מהם בצד.',
+  'לא בית מושלם בלי בכי וריבים. בית רגוע יותר, ואמא שמסיימת את היום עם פחות צעקות, פחות ניחושים ופחות אשמה.') + '  </div>\n'
+
+html += '  <h2>הסיפור שלי</h2>\n' + P(
+  'אני שקמה, אמא ליובל ותום, שנולדו בהפרש של שנה וחודש.',
+  'כמעט עשור עבדתי בגיוס ו־HR בהייטק. קראתי ולמדתי הורות, וחשבתי שאני יודעת מה לעשות.',
+  'ואז תום נולד, ופתאום מה שעבד עם ילד אחד לא עבד כששניהם היו צריכים אותי יחד.',
+  'הרגשתי שאני מתחלקת, מכבה שריפות, ומסיימת ימים בתחושה שלא נתתי מספיק לאף אחד.')
+html += img('shk-kitchen', 'שקמה דגרי עם יובל ותום ליד השולחן בבית')
+html += P(
+  'משם למדתי הדרכת הורים לגיל הרך וייעוץ שינה, ובניתי את שיטת ״הורות בדאבל״.',
+  'היום אני מלווה אימהות לצמודים ומנהלת את קהילת ״אמאל׳ה צמודים״. השליחות שלי פשוטה: שאמא לשני קטנטנים לא תרגיש שהיא צריכה להפוך לשתי אמהות.',
+  'לכן יצרתי את פגישת הפיצוח: שעה וחצי 1:1 איתי, על הבית שלכם ועל הרגע שהכי קשה לך עכשיו. בפגישת הפיצוח נפצח יחד מה באמת קורה ברגע הזה, ומה לעשות שם, צעד צעד.')
+if TESTIMONIALS:
+    html += shot(TESTIMONIALS[0])
+
+html += '  <h2>למי פגישת הפיצוח מיועדת?</h2>\n' + UL([
+  'לאמא לשני קטנטנים צמודים, מהלידה של הצעיר עד בערך גיל 4',
+  'למי ששניהם בוכים אצלה ורוצים אותה באותו זמן',
+  'למי שהגדול מקנא, מרביץ או מתרחק מאז שהקטן נולד',
+  'למי שהערבים וההרדמות הפכו למאבק כל יום מחדש',
+  'למי שכבר קראה וניסתה המון, ושום דבר לא התאים לבית שלה',
+  'למי שרוצה לדעת מה לעשות קודם, בלי לנחש'])
+
+html += '  <h2>מה קורה בפגישת הפיצוח?</h2>\n' + P(
+  'ניקח את מה שהכי קשה לך עכשיו בבית: ערבים, הרדמות, קנאה, מריבות, בקרים או שינה.',
+  'נפצח יחד מה כל ילד באמת צריך ומה עומד מאחורי ההתנהגות שלו.',
+  'נבנה ביחד תוכנית פשוטה וברורה: מה לעשות קודם, מה להגיד, ואיך להוביל את הרגע גם כששניהם צריכים אותך יחד.',
+  'תצאי עם צעדים שאפשר להתחיל מהם כבר באותו ערב, לא עם עוד רשימת עצות כלליות.')
+
+html += '  <h2>איך תדעי שפגישת הפיצוח מתאימה לך?</h2>\n' + P(
+  '<strong>אם את קוראת כאן ומרגישה ״אני יודעת את זה, אבל בבית זה לא עובד לי״, זה בדיוק בשבילך.</strong>',
+  'אם את רוצה שמישהי תסתכל על הבית שלך, על הילדים שלך ועל הרגע שהכי קשה לך, ותפצח איתך מה לעשות שם, צעד צעד.',
+  'ואם את מחפשת פתרון קסם שיעלים בכי וריבים לגמרי, זה לא כאן. כאן בונים בית רגוע יותר, צעד אחד בכל פעם.')
+if not TESTIMONIALS:
+    # בלי המלצות הכפתור השני היה נופל מיד מתחת לטופס, אז בינתיים הוא כאן. כשיהיו המלצות הוא חוזר למקומו באפיון.
+    html += cta()
+
+html += '''  <h2>איך זה עובד?</h2>
+  <ol class="steps">
+    <li>ממלאת טופס קצר כאן בדף: שם, טלפון, מייל, ובחירה איך נפגשים: בזום, או שאני מגיעה אליכם הביתה באזור המרכז.</li>
+    <li>עוברת לתשלום מאובטח של 450 ₪. התשלום לפני בחירת השעה שומר לך מקום ויוצר מחויבות, כדי שהשעה תישמר רק למי שבאמת קבעה.</li>
+    <li>מיד אחרי התשלום תקבלי במייל שאלון מקדים קצר וקישור לבחירת שעה ביומן. בשאלון תכתבי מה הכי קשה לך עכשיו בבית, מתי זה קורה, מה כבר ניסית לעשות, האם נפגשים בזום או שאני מגיעה אליכם, והאם בן הזוג יהיה נוכח בפגישה. ככה אבין לעומק מה קורה אצלכם, ונבחר מראש את הנושא שהכי חשוב לפצח, כדי שבפגישת הפיצוח לא נתפזר על הכול ונתמקד בדבר שהכי יעזור לך בבית.</li>
+    <li>בפגישת הפיצוח, שעה וחצי 1:1 איתי, נפצח מה כל ילד צריך ונבנה תוכנית שמתאימה לבית שלכם. מתחילות מהרגע שהכי קשה לך, לא צריך ללמוד הכול בבת אחת. הפגישה בזום או אצלכם בבית באזור המרכז, מה שנוח לכם.</li>
+  </ol>
+'''
+
+html += '''  <div class="lp-bonus">
+    <h2>בונוס מטורף כבר אחרי פגישת הפיצוח :)</h2>
+    <p class="big">מפת הדאבל האישית שלך</p>
+    <p>התוכנית האישית של הבית שלכם, כתובה וברורה, כדי שלא תצטרכי לנחש ברגע האמת.</p>
+    <p>מה לעשות קודם כשהם בוכים יחד, מה להגיד לכל ילד, ואיך להוביל את הרגע בלי לדחות אף אחד מהם הצידה.</p>
+    <p>המפה נשארת אצלך. חוזרים אליה בערב, בבוקר, ובכל פעם שהבית מרגיש גדול עלייך.</p>
+  </div>
+'''
+
+html += '  <h2>כמה שווה לך</h2>\n' + UL([
+  'לדעת מה לעשות קודם כששניהם צריכים אותך יחד, במקום עוד ערב של ניחושים, צעקות ואשמה',
+  'להפסיק לדחות את הגדול הצידה או להרגיש שאת לא נותנת מספיק לאף אחד',
+  'שיהיה לך מקום ברור לכל אחד מהם, וגם לך',
+  'לצאת מפגישת הפיצוח עם תוכנית כתובה לבית שלכם, לא עם עוד עצות כלליות'])
+
+html += '''  <div class="lp-price" id="book">
+    <h2>כמה עולה פגישת הפיצוח?</h2>
+    <p class="big">450 ₪ בלבד</p>
+    <p>פגישת פיצוח, שעה וחצי 1:1 עם שקמה דגרי. הפגישה בזום או אצלכם בבית באזור המרכז, מה שנוח לכם.</p>
+    <form class="lp-form" id="pf" novalidate data-pay="%s">
+      <label class="fl" for="pf-name">שם מלא</label>
+      <input type="text" id="pf-name" name="name" autocomplete="name" required>
+      <label class="fl" for="pf-phone">טלפון</label>
+      <input type="tel" id="pf-phone" name="phone" autocomplete="tel" inputmode="tel" dir="ltr" style="text-align:right" required>
+      <label class="fl" for="pf-email">מייל</label>
+      <input type="email" id="pf-email" name="email" autocomplete="email" dir="ltr" style="text-align:right" required>
+      <fieldset>
+        <legend>איך נפגשים?</legend>
+        <label class="opt"><input type="radio" name="meet" value="בזום"> בזום</label>
+        <label class="opt"><input type="radio" name="meet" value="אצלנו בבית באזור המרכז"> שאני מגיעה אליכם באזור המרכז</label>
+      </fieldset>
+      <label class="chk"><input type="checkbox" id="pf-ok" required> אני מאשרת לקבל משקמה תכנים, כלים ועדכונים. אפשר להסיר את ההרשמה בכל עת.</label>
+      <button class="lp-cta" type="submit">%s</button>
+      <p class="err" role="alert"></p>
+      <p class="after">אחרי מילוי הטופס תעברי לתשלום מאובטח, ואז תקבלי במייל שאלון מקדים וקישור לבחירת שעה ביומן.</p>
+    </form>
+  </div>
+''' % (PAY_URL, BTN)
+
+if TESTIMONIALS:
+    html += '  <h2>אימהות שכבר פיצחו איתי</h2>\n' + ''.join(shot(t) for t in TESTIMONIALS[:3]) + cta()
+
+html += '  <h2>שאלות נפוצות</h2>\n  <div class="faq">\n' + ''.join(
+    '    <details><summary>%s</summary><p>%s</p></details>\n' % (q, a) for q, a in FAQ) + '  </div>\n'
+
+html += '  <h2>מחכה לפצח איתך</h2>\n' + P(
+  'אני יודעת איך זה מרגיש לעמוד באמצע, כששניהם בוכים ורוצים אותך, ולא לדעת למי לגשת קודם.',
+  'את לא צריכה להפוך לשתי אמהות. בואי נפצח יחד בית רגוע יותר, צעד אחד בכל פעם.')
+html += '  <p class="lp-sign">מחכה לפגוש אותך,<br>שקמה</p>\n'
+html += img('shk-sunset', 'שקמה דגרי מחזיקה את יובל ותום בפארק')
+html += cta()
+html += '''  <div class="lp-wa">
+    <p>עדיין מתלבטת? יש לך שאלה לפני שאת קובעת? אני כאן, תכתבי לי.</p>
+    <a href="%s" target="_blank" rel="noopener">%s יש לי שאלה</a>
+  </div>
+  <p class="lp-legal"><a href="terms.html">תנאי השימוש, הרכישה והביטולים</a> · <a href="privacy.html">מדיניות הפרטיות</a> · <a href="accessibility.html">הצהרת נגישות</a></p>
+</main>
+''' % (WA_Q, WA_SVG)
+
+html += '''
+<script>
+(function(){
+  var f=document.getElementById('pf'); if(!f) return;
+  var links=document.querySelectorAll('a.lp-cta[href="#book"]');
+  for(var i=0;i<links.length;i++){ links[i].addEventListener('click', function(){ setTimeout(function(){ try{ document.getElementById('pf-name').focus({preventScroll:true}); }catch(e){} }, 600); }); }
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v=function(k){ var el=f.querySelector('[name="'+k+'"]'); return el ? el.value.trim() : ''; };
+    var name=v('name'), phone=v('phone'), email=v('email');
+    var m=f.querySelector('input[name=meet]:checked'), meet=m ? m.value : '';
+    var err=f.querySelector('.err'), btn=f.querySelector('button[type=submit]');
+    if(!name){ err.textContent='צריך שם מלא'; return; }
+    if(phone.replace(/[^0-9]/g,'').length<9){ err.textContent='צריך מספר טלפון תקין'; return; }
+    if(!email || email.indexOf('@')<1 || email.indexOf('.')<0){ err.textContent='צריך כתובת מייל תקינה'; return; }
+    if(!meet){ err.textContent='צריך לבחור איך נפגשים'; return; }
+    if(!f.querySelector('#pf-ok').checked){ err.textContent='צריך לאשר קבלת תכנים כדי להמשיך'; return; }
+    err.textContent=''; btn.disabled=true; btn.textContent='רגע, עוברים לתשלום...';
+    var F=function(k,x){ return 'fields%%5B'+k+'%%5D='+encodeURIComponent(x); };
+    var body=[F('email',email),F('name',name),F('phone',phone),F('pitzuach_meeting',meet),'ml-submit=1','anticsrf=true'].join('&');
+    var gone=false, go=function(){ if(gone) return; gone=true; location.href=f.getAttribute('data-pay'); };
+    try{ fetch('https://assets.mailerlite.com/jsonp/2618157/forms/%s/subscribe',{method:'POST',keepalive:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body}).then(go).catch(go); }catch(x){}
+    if(typeof gtag==='function'){ gtag('event','click_payment',{product:'פגישת פיצוח',value:450,currency:'ILS',meeting:meet,page_path:location.pathname}); }
+    setTimeout(go, 2500);
+  });
+  document.addEventListener('click', function(e){
+    var a=e.target.closest('a'); if(!a || typeof gtag!=='function') return;
+    if((a.href||'').indexOf('wa.me')>-1){ gtag('event','pitzuach_question',{page_path:location.pathname}); }
+  });
+})();
+</script>
+</body>
+</html>
+''' % ML_FORM
+write('pitzuach.html', html)
