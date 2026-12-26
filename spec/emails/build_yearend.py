@@ -18,7 +18,7 @@ def sig():
     return ('<p style="margin:26px 0 0;font-family:\'Varela Round\',Rubik,Arial,Helvetica,sans-serif;font-size:19px;line-height:1.5;color:#3A3128">שקמה דגרי</p>'
             '<p style="margin:4px 0 0;font-family:Rubik,Arial,Helvetica,sans-serif;font-size:14px;line-height:1.7;color:#7C7062">מומחית להורות לצמודים</p>')
 
-M1 = dict(slug='yearend-1', subject='כמה פעמים השנה חיכית שהם כבר ילכו לישון?',
+M1 = dict(slug='yearend-1', subject='כמה פעמים השנה הסתכלת על השעון וחיכית שיגיע הזמן להשכיב את הילדים?',
           pre='עד ה-31.12: ״הורות בדאבל״ ב-89 ₪ במקום 149 ₪.', body=''.join([
     para('כמה פעמים השנה הסתכלת על השעון וחיכית שיגיע הזמן להשכיב את הילדים?'),
     para('כמה פעמים שניהם בכו ורצו אותך, ולא ידעת למי לגשת קודם?'),
