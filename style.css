@@ -779,3 +779,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .cnext .bcv{display:flex;justify-content:center;margin:0 0 18px}
 .cnext .bcv .polaroid{width:170px}
 .learn-part .learn-item:last-child:nth-child(odd){grid-column:1/-1}
+
+/* 1.1.2027: מעבר על כל העמודים ברוחב מחשב */
+.cpage .hero{background:none}
+.cpage .hero .pola-side{margin:6px 8px 14px 0;margin-right:30px}
+@media(max-width:520px){.cpage .hero{padding-top:28px}.cpage .hero .pola-side{float:none;width:150px;margin:0 auto 20px}}
+.cpage #main p a:not([class]),.cpage #main li a:not([class]){color:var(--warm-deep);text-underline-offset:3px}
+.wa-body.shot{padding:10px 12px}
+.wa-body.shot img{border-radius:10px}
+@media(min-width:860px){.car-btn.prev{inset-inline-start:-52px}.car-btn.next{inset-inline-end:-52px}}
