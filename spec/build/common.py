@@ -4,7 +4,7 @@ import json, os, re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 CSS_V = '39'
-JS_V = '16'
+JS_V = '17'
 SITE = 'https://imale.co/'
 WA_GROUP = 'https://chat.whatsapp.com/Fju9PGJPgFhL8h99M1mnX0'
 CAL = 'https://calendar.app.google/Rqgzmeg3HPCNJg4cA'
