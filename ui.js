@@ -77,6 +77,84 @@ document.documentElement.classList.add('js');
   });
 })();
 
+/* חלונית הרשמה למפגש ההכנה לאח חדש (21.1.2027, 10:00). לפי הבריף של שקמה מ-1.1.2027, חלק ד׳.
+   באוויר מ-7.1 ועד 21.1 ב-10:30 (שעון ישראל), בדף הבית ובדף המדריך. לבדיקה מוקדמת: להוסיף ?hachana=1 לכתובת.
+   לא חוסמת קריאה: כרטיס בתחתית המסך, נסגר ב-×, ולא חוזר באותו ביקור. ההרשמה בתוך האתר (MailerLite 208469949889381548). */
+(function(){
+  var P = location.pathname, now = Date.now();
+  var test = /[?&]hachana=1/.test(location.search);
+  var onPage = /(^|\/)(index\.html|double\.html)?$/.test(P);
+  var inTime = now >= Date.parse('2027-01-07T00:00:00+02:00') && now < Date.parse('2027-01-21T10:30:00+02:00');
+  if(!test && !(onPage && inTime)) return;
+  window.imaleHachanaOn = true;
+  var KEY = 'hachana-x', DONE = 'hachana-done';
+  try{ if(!test && (sessionStorage.getItem(KEY) || localStorage.getItem(DONE))) return; }catch(e){}
+  var GROUP = 'https://chat.whatsapp.com/IrmDTOTjnjIAnfTg61UGG2?s=cl&p=a&iam=2';
+  function ga(n){ if(typeof gtag === 'function') gtag('event', n, {page_path:P}); }
+  var css = document.createElement('style');
+  css.textContent = '.hch{position:fixed;z-index:60;inset-inline:12px;bottom:12px;max-width:430px;margin-inline:auto;background:#fff;border:1px solid #EBD9CC;border-radius:20px;box-shadow:0 18px 48px rgba(58,49,40,.22);padding:18px 20px 16px;max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px);overflow:auto;opacity:0;transform:translateY(24px);transition:opacity .35s,transform .35s;font-size:.95rem;line-height:1.6}' +
+    '.hch.show{opacity:1;transform:none}' +
+    '@media(min-width:760px){.hch{inset-inline:auto 22px;bottom:22px;margin:0;width:400px}}' +
+    '.hch h2{font-size:1.12rem;margin:0 26px 6px 0;line-height:1.4}.hch p{margin:0 0 10px}' +
+    '.hch .when{font-weight:500;color:var(--warm-deep)}' +
+    '.hch .hx{position:absolute;top:8px;inset-inline-end:10px;width:34px;height:34px;border:0;background:none;font-size:1.5rem;line-height:1;color:var(--soft);cursor:pointer}' +
+    '.hch .hgo,.hch form button{display:block;width:100%;background:var(--warm);color:#fff;border:0;border-radius:99px;padding:12px 18px;font:500 1rem Rubik,sans-serif;cursor:pointer;text-align:center;text-decoration:none;box-sizing:border-box}' +
+    '.hch .hgo:hover,.hch form button:hover{background:var(--warm-deep)}' +
+    '.hch label{display:block;font-size:.84rem;color:var(--soft);margin:8px 0 3px}' +
+    '.hch input[type=text],.hch input[type=tel],.hch input[type=email]{width:100%;box-sizing:border-box;font:1rem Rubik,sans-serif;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}' +
+    '.hch .ok{display:flex;gap:8px;align-items:flex-start;font-size:.86rem;color:var(--ink);margin:12px 0}.hch .ok input{margin-top:5px;flex:none}' +
+    '.hch .err{color:#B3261E;font-size:.86rem;min-height:1.2em;margin:6px 0 0}.hch .small{font-size:.8rem;color:var(--soft);margin:8px 0 0;text-align:center}';
+  document.head.appendChild(css);
+  var w = document.createElement('div');
+  w.className = 'hch'; w.setAttribute('role', 'region'); w.setAttribute('aria-label', 'הרשמה למפגש הכנה לקראת אח חדש');
+  w.innerHTML = '<button type="button" class="hx" aria-label="סגירה">×</button>' +
+    '<div class="h1"><h2>בהריון? מתכוננת לאח חדש בבית?</h2>' +
+    '<p>מפגש הכנה חינמי עם שקמה דגרי לקראת הצטרפות אח חדש למשפחה: איך להכין את הבכור לשינוי, אילו שינויים אפשר לפגוש אצלו לפני הלידה ואחריה, ואיך לעזור לו להסתגל למציאות החדשה.</p>' +
+    '<p class="when">יום חמישי 21.1, בשעה 10:00, חצי שעה</p>' +
+    '<button type="button" class="hgo">להרשמה חינם</button></div>' +
+    '<form class="h2" novalidate hidden><h2>הרשמה למפגש ההכנה</h2><p class="when">יום חמישי 21.1, בשעה 10:00, חצי שעה</p>' +
+    '<label for="hc-name">שם</label><input type="text" id="hc-name" autocomplete="name" required>' +
+    '<label for="hc-phone">טלפון</label><input type="tel" id="hc-phone" autocomplete="tel" inputmode="tel" required dir="ltr" style="text-align:right">' +
+    '<label for="hc-email">מייל</label><input type="email" id="hc-email" autocomplete="email" required dir="ltr" style="text-align:right">' +
+    '<label for="hc-age">בן כמה הילד הבכור?</label><input type="text" id="hc-age">' +
+    '<label for="hc-due">מתי צפויה ללדת?</label><input type="text" id="hc-due" placeholder="תאריך לידה משוער / שלב הריון">' +
+    '<label class="ok"><input type="checkbox" id="hc-ok"><span>מאשרת לקבל תזכורות על המפגש במייל וב-SMS</span></label>' +
+    '<button type="submit">להרשמה חינם</button><p class="err" role="alert"></p>' +
+    '<p class="small"><a href="privacy.html">מדיניות הפרטיות</a></p></form>' +
+    '<div class="h3" hidden><h2>נרשמת 🤍</h2><p>נתראה ביום חמישי 21.1 ב-10:00.</p>' +
+    '<p>הלינק למפגש יישלח בקבוצת הווצאפ של הקהילה. הצטרפי כאן כדי לא לפספס:</p>' +
+    '<a class="hgo" href="' + GROUP + '" target="_blank" rel="noopener">להצטרפות לקהילה</a>' +
+    '<p class="small">שלחנו לך גם מייל אישור עם כל הפרטים.</p></div>';
+  function place(){ var c = document.querySelector('.cookiebar'); w.style.bottom = c ? (c.offsetHeight + 24) + 'px' : ''; }
+  function close(){ try{ sessionStorage.setItem(KEY, '1'); }catch(e){} w.classList.remove('show'); setTimeout(function(){ w.remove(); }, 400); }
+  w.querySelector('.hx').addEventListener('click', function(){ ga('hachana_close'); close(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && w.isConnected) close(); });
+  var s1 = w.querySelector('.h1'), f = w.querySelector('form'), s3 = w.querySelector('.h3');
+  s1.querySelector('.hgo').addEventListener('click', function(){ s1.hidden = true; f.hidden = false; ga('hachana_open'); f.querySelector('input').focus(); });
+  s3.querySelector('a').addEventListener('click', function(){ ga('hachana_group_click'); });
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = function(id){ return f.querySelector('#' + id).value.trim(); }, err = f.querySelector('.err'), btn = f.querySelector('button');
+    var name = v('hc-name'), phone = v('hc-phone'), email = v('hc-email');
+    if(!name){ err.textContent = 'צריך שם'; return; }
+    if(phone.replace(/\D/g, '').length < 9){ err.textContent = 'צריך מספר טלפון תקין'; return; }
+    if(!email || email.indexOf('@') < 1 || email.indexOf('.') < 0){ err.textContent = 'צריך כתובת מייל תקינה'; return; }
+    if(!f.querySelector('#hc-ok').checked){ err.textContent = 'צריך לאשר קבלת תזכורות כדי להירשם'; return; }
+    err.textContent = ''; btn.disabled = true; btn.textContent = 'רגע, שולחת...';
+    var q = function(k, x){ return '&fields%5B' + k + '%5D=' + encodeURIComponent(x); }, fin = false;
+    function finish(){ if(fin) return; fin = true; try{ localStorage.setItem(DONE, '1'); }catch(e){} ga('hachana_signup'); f.hidden = true; s3.hidden = false; }
+    fetch('https://assets.mailerlite.com/jsonp/2618157/forms/208469949889381548/subscribe', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body: 'ml-submit=1&anticsrf=true' + q('email', email) + q('name', name) + q('first_name', name) + q('phone', phone) + q('hachana_bechor_age', v('hc-age')) + q('hachana_due_date', v('hc-due'))}).then(finish).catch(finish);
+    setTimeout(finish, 6000);
+  });
+  setTimeout(function(){
+    document.body.appendChild(w); place();
+    document.addEventListener('click', function(){ setTimeout(place, 500); });
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ w.classList.add('show'); }); });
+    ga('hachana_view');
+  }, test ? 300 : 4000);
+})();
+
 /* חלונות קופצים לפי לוגיקה (עונה + הקשר העמוד). פעם ב-3 ימים לכל מבקר, לא מופיע על העמוד של ההצעה עצמה.
    עד מוצאי כיפור (21.9): דף ההיערכות לכיפור. עד 3.10: מדריך החגים לסוכות. אחר כך: להכין את הלב.
    בעמודי אחים (siblings/lev) תמיד להכין את הלב. אף פעם לא ב-30 השניות הראשונות; אחר כך 60% גלילה, 50 שניות, או כוונת יציאה במחשב.
@@ -84,6 +162,7 @@ document.documentElement.classList.add('js');
 (function(){
   var P = location.pathname, now = new Date();
   if(/thanks|privacy|terms|accessibility|404/.test(P)) return;
+  if(window.imaleHachanaOn) return; /* חלונית מפגש ההכנה מחליפה את החלון הרגיל */
   var ML = 'https://assets.mailerlite.com/jsonp/2618157/forms/';
   var OFFERS = {
     kippur: {h:'עוגן אחד לילדים ביום כיפור',
