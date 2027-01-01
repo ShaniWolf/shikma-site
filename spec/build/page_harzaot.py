@@ -184,7 +184,8 @@ html += '''  <div class="csec rv" style="background:var(--warm-soft);border-colo
 ''' % (p(*BIO_PS[1:]), ''.join('<span>%s</span>' % c for c in CREDS))
 
 # 5. הקהילה (הנוסח מדף הבית)
-html += csec('two', COMM_H, p(*COMM_P) + '    <p><a href="index.html#community">עוד על הקהילה</a></p>\n')
+# הכותרת של שני (1.1.2027), לא של שקמה; הפסקאות מדף הבית
+html += csec('two', 'מאות הורים כבר חלק מהקהילה, ואתם?', p(*COMM_P) + '    <p><a href="index.html#community">עוד על הקהילה</a></p>\n').replace('<h2>מאות', '<h2%s>מאות' % N)
 
 # 6. מה חסר משקמה (רק בטיוטה)
 html += ('  <div class="hz-todo">\n    <span class="tag">רק בטיוטה · ממתין לשקמה</span>\n'
