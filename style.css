@@ -788,3 +788,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .wa-body.shot{padding:10px 12px}
 .wa-body.shot img{border-radius:10px}
 @media(min-width:860px){.car-btn.prev{inset-inline-start:-52px}.car-btn.next{inset-inline-end:-52px}}
+
+/* 1.1.2027: פוטר ברוחב מחשב */
+@media(min-width:900px){
+  footer .wrap{max-width:1120px}
+  .f-grid{grid-template-columns:1.25fr .6fr 1.2fr 1.2fr auto;gap:36px}
+  .f-community,.contact-cta{white-space:nowrap}
+  .contact{display:grid;grid-template-columns:repeat(3,42px);gap:10px}
+}
+main p a:not([class]),main li a:not([class]),#main p a:not([class]),#main li a:not([class]){color:var(--warm-deep);text-underline-offset:3px}
