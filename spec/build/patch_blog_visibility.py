@@ -19,11 +19,12 @@ LIVE = True
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 BLOG_PAGES = ['blog.html', 'kinaa-tzmudim.html', 'visut-regashi.html',
               'bitachon-atzmi.html', 'tiyugim.html', 'hitnahaguyot-tzmudim.html',
-              'maavarim-tzmudim.html', 'hardamot-tzmudim.html']
+              'maavarim-tzmudim.html', 'hardamot-tzmudim.html',
+              'histaglut-gan-tzmudim.html']
 
 # מאמרים שממתינים לאישור: נשארים עם noindex ומחוץ למפת האתר גם כש-LIVE=True.
 # אחרי אישור מרוקנים את הרשימה כאן וגם ב-page_blog.py, ומריצים את שניהם.
-PENDING = []
+PENDING = ['histaglut-gan-tzmudim.html']
 
 NAV_LINK = '      <a href="blog.html">הבלוג</a>\n'
 F_LINK = '          <li><a href="blog.html">הבלוג</a></li>\n'
