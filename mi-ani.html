@@ -73,11 +73,16 @@ body.ma-marks [data-new]{outline:2px dashed #C9962B;outline-offset:3px;backgroun
 .ma-story p{line-height:1.85;margin:0 0 12px}
 .ma-story blockquote{margin:16px 0 0;padding:0 14px 0 0;border-right:4px solid var(--warm);font-family:'Varela Round',sans-serif;font-size:1.15rem;line-height:1.6;color:var(--warm-deep)}
 @media(min-width:760px){.ma-story{grid-template-columns:.6fr 1.4fr;padding:34px}.ma-story .ph{position:sticky;top:90px}}
-.ma-quotes{display:grid;gap:14px;margin:16px 0 34px}
-@media(min-width:720px){.ma-quotes{grid-template-columns:1fr 1fr}}
-.ma-q{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 22px 16px;margin:0}
-.ma-q p{font-family:'Varela Round',sans-serif;font-size:1.12rem;line-height:1.65;color:var(--warm-deep);margin:0 0 10px}
-.ma-q footer{font-size:.8rem;color:var(--soft);background:none;padding:0;margin:0}
+.ma-quotes{display:grid;grid-template-columns:1fr 1fr;gap:30px 18px;margin:22px 0 10px;padding:0;list-style:none}
+@media(min-width:760px){.ma-quotes{grid-template-columns:repeat(3,1fr);gap:40px 28px}}
+.ma-q{text-align:center;margin:0;padding:0}
+.ma-q .si{display:flex;width:72px;height:72px;margin:0 auto 12px;align-items:center;justify-content:center;background:var(--warm-soft);border-radius:58% 42% 55% 45%/48% 56% 44% 52%}
+.ma-q:nth-child(2n) .si{background:var(--green-soft);border-radius:44% 56% 42% 58%/55% 45% 55% 45%}
+.ma-q:nth-child(3n) .si{transform:rotate(-6deg)}
+.ma-q .si svg{width:38px;height:38px}
+.ma-q p{font-family:'Varela Round',sans-serif;font-size:1.12rem;line-height:1.5;color:var(--warm-deep);margin:0;text-wrap:balance}
+@media(min-width:760px){.ma-q p{font-size:1.25rem}}
+.ma-src{text-align:center;font-size:.82rem;color:var(--soft);margin:18px 0 34px}
 .ma-photos{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin:30px 0}
 .ma-photos .polaroid{width:170px}
 .ma-ways{display:grid;gap:14px;margin:16px 0 34px}
@@ -154,14 +159,15 @@ body.ma-marks [data-new]{outline:2px dashed #C9962B;outline-offset:3px;backgroun
     </div>
   </div>
   <h2 class="ma-h" data-new>דברים שאני מאמינה בהם</h2>
-  <div class="ma-quotes">
-    <blockquote class="ma-q rv"><p>הוגן לא תמיד אומר שווה. אבל הוא כן אומר שאף אחד מהם לא צריך להיות זה שתמיד מוותר.</p><footer>מתוך ״פינת הסיפור האישי״, 11.11.26</footer></blockquote>
-    <blockquote class="ma-q rv"><p>הכנה טובה לא נועדה למנוע את הקושי.</p><footer>מתוך ״פינת הסיפור האישי״, 5.10.26</footer></blockquote>
-    <blockquote class="ma-q rv"><p>לפעמים הדרך הכי קצרה לשיתוף פעולה היא דווקא להפסיק להתעסק באיך לגרום לילד לעשות משהו, ולהתחיל להבין מה מקשה עליו לעשות אותו.</p><footer>מתוך ״פינת הסיפור האישי״, 23.12.26</footer></blockquote>
-    <blockquote class="ma-q rv"><p>לא תמיד הבחירה שתביא הכי מהר לשקט היא הבחירה שאני רוצה לעשות.</p><footer>מתוך ״פינת הסיפור האישי״, 11.11.26</footer></blockquote>
-    <blockquote class="ma-q rv"><p>לפעמים דווקא כשאנחנו מפסיקים למהר את הילדים שלנו, אנחנו מאפשרים להם למצוא את האומץ להתקדם בקצב שלהם.</p><footer>מתוך ״פינת הסיפור האישי״, 21.9.26</footer></blockquote>
-    <blockquote class="ma-q rv"><p>לפעמים כדי לראות משהו אחר אצל הילדים שלנו, אנחנו לא צריכות שהם יתנהגו אחרת. אנחנו צריכות להסכים להסתכל עליהם קצת אחרת.</p><footer>מתוך ״פינת הסיפור האישי״, 9.12.26</footer></blockquote>
-  </div>
+  <ul class="ma-quotes">
+    <li class="ma-q rv"><span class="si"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 21c-.4 0-.8-.15-1.1-.44C6.7 16.9 3 13.6 3 9.9 3 6.9 5.3 4.6 8.2 4.6c1.5 0 2.9.66 3.8 1.72.9-1.06 2.3-1.72 3.8-1.72 2.9 0 5.2 2.3 5.2 5.3 0 3.7-3.7 7-7.9 10.66-.3.29-.7.44-1.1.44z" fill="#B4694E" transform="translate(3.5 6) scale(1.18)"/><path d="M12 21c-.4 0-.8-.15-1.1-.44C6.7 16.9 3 13.6 3 9.9 3 6.9 5.3 4.6 8.2 4.6c1.5 0 2.9.66 3.8 1.72.9-1.06 2.3-1.72 3.8-1.72 2.9 0 5.2 2.3 5.2 5.3 0 3.7-3.7 7-7.9 10.66-.3.29-.7.44-1.1.44z" fill="#7A8B6F" stroke="#F6E9E1" stroke-width="2.4" transform="translate(23.5 21) scale(.78)"/></svg></span><p>הוגן לא תמיד אומר שווה.</p></li>
+    <li class="ma-q rv"><span class="si"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="11" width="32" height="29" rx="6" fill="#F6E9E1"/><rect x="8" y="11" width="32" height="9" rx="6" fill="#B4694E"/><rect x="14" y="6" width="3.4" height="9" rx="1.7" fill="#7A8B6F"/><rect x="30.6" y="6" width="3.4" height="9" rx="1.7" fill="#7A8B6F"/><path class="an-pop" style="transform-origin:24px 30px" d="M18 30l4 4 8-8" fill="none" stroke="#7A8B6F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p>הכנה טובה לא נועדה למנוע את הקושי.</p></li>
+    <li class="ma-q rv"><span class="si"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="an-pop" style="transform-origin:24px 22px" d="M9 12.5A3.5 3.5 0 0 1 12.5 9h23a3.5 3.5 0 0 1 3.5 3.5v16a3.5 3.5 0 0 1-3.5 3.5H22l-8.5 7v-7h-1A3.5 3.5 0 0 1 9 28.5z" fill="#F6E9E1"/><rect x="15" y="16" width="18" height="3.4" rx="1.7" fill="#B4694E"/><rect x="15" y="23" width="12" height="3.4" rx="1.7" fill="#7A8B6F"/></svg></span><p>לא תמיד צריך למהר לענות.</p></li>
+    <li class="ma-q rv"><span class="si"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="an-sway" style="transform-origin:16px 24px"><circle cx="16" cy="15" r="6.5" fill="#B4694E"/><path d="M5.5 40c0-6 4.7-10.5 10.5-10.5S26.5 34 26.5 40v2h-21z" fill="#B4694E"/></g><g><circle cx="33" cy="18.5" r="5.5" fill="#7A8B6F"/><path d="M24 40c0-5 4-9 9-9s9 4 9 9v2H24z" fill="#7A8B6F"/></g></svg></span><p>אנחנו מגדלות אותם יחד, אבל גם בנפרד.</p></li>
+    <li class="ma-q rv"><span class="si"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24 24 9l16 15" fill="none" stroke="#B4694E" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 22v16a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2V22" fill="#F6E9E1" stroke="#B4694E" stroke-width="3.2" stroke-linejoin="round"/><rect x="20.5" y="28" width="7" height="12" rx="1.5" fill="#7A8B6F"/></svg></span><p>הילדים שלנו לא רק גרים בבית שלנו. הם חלק ממנו.</p></li>
+    <li class="ma-q rv"><span class="si"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="9" fill="#B4694E"/><g class="an-tick" style="transform-origin:24px 24px" stroke="#7A8B6F" stroke-width="3.2" stroke-linecap="round"><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11.3 11.3l3.5 3.5M33.2 33.2l3.5 3.5M11.3 36.7l3.5-3.5M33.2 14.8l3.5-3.5"/></g></svg></span><p>אנחנו צריכות להסכים להסתכל עליהם קצת אחרת.</p></li>
+  </ul>
+  <p class="ma-src" data-new>מתוך ״פינת הסיפור האישי״ שאני כותבת לקהילה</p>
   <div class="ma-photos"><div class="polaroid "><picture class=""><source type="image/webp" srcset="assets/photos/shk-sofa-420.webp 420w, assets/photos/shk-sofa-800.webp 800w" sizes="(max-width:760px) 170px, 230px"><img src="assets/photos/shk-sofa-800.jpg" srcset="assets/photos/shk-sofa-420.jpg 420w, assets/photos/shk-sofa-800.jpg 800w" sizes="(max-width:760px) 170px, 230px" alt="שקמה על הספה עם יובל ותום" loading="lazy"></picture></div><div class="polaroid r"><picture class=""><source type="image/webp" srcset="assets/photos/shk-grass-420.webp 420w, assets/photos/shk-grass-800.webp 800w" sizes="(max-width:760px) 170px, 230px"><img src="assets/photos/shk-grass-800.jpg" srcset="assets/photos/shk-grass-420.jpg 420w, assets/photos/shk-grass-800.jpg 800w" sizes="(max-width:760px) 170px, 230px" alt="שקמה עם הילדים על הדשא" loading="lazy"></picture></div><div class="polaroid "><picture class=""><source type="image/webp" srcset="assets/photos/shk-sunset-420.webp 420w, assets/photos/shk-sunset-800.webp 800w" sizes="(max-width:760px) 170px, 230px"><img src="assets/photos/shk-sunset-800.jpg" srcset="assets/photos/shk-sunset-420.jpg 420w, assets/photos/shk-sunset-800.jpg 800w" sizes="(max-width:760px) 170px, 230px" alt="שקמה עם הילדים בשקיעה" loading="lazy"></picture></div></div>
   <h2 class="ma-h" data-new>איפה אפשר לפגוש אותי</h2>
   <div class="ma-ways">
