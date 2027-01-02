@@ -47,23 +47,35 @@ AUD = [('org', 'לארגונים ולחברות הייטק', 'הרצאה או ו
        ('one', 'לקהילות, לגנים ולמרכזי הורות', 'ערב הורים, מפגש לקהילת אימהות או סדנה קטנה, עם זמן לשאלות מהבית של כל אחת.')]
 FORMATS = ['הרצאה פרונטלית', 'וובינר בזום', 'Lunch & Learn', 'סדנה קטנה', 'פאנל', 'ייעוץ אישי קצר בכנס']
 
-# ההרצאות. own=True: הכותרת היא של שקמה (שם השיטה, שם מאמר או נושא המפגש שלה). השאר הצעה.
+# גרסה 3 (2.1.2027): שקמה שלחה פלייר ״הרצאות וסדנאות להורים לילדים בגיל הרך״ (צילומי מסך משני).
+# שני המסלולים, קהלי היעד, שורת הפרונטלי/זום ו״קצת עליי״ הם שלה, מילה במילה, ולא מסומנים data-new.
+# סוף ״קצת עליי״ נחתך בצילום (״המטרה שלי פשוטה: להפוך את...״) ולכן המשפט הזה לא מופיע.
+FLYER_H1 = 'הרצאות וסדנאות להורים לילדים בגיל הרך'
+FLYER_SUB = 'כלים פרקטיים לחיזוק הסמכות ההורית והחיבור המשפחתי'
+FLAG = dict(kick='הרצאת הדגל להורים עובדים',
+            h='נוסחת האיזון: איך חוצים את הגשר מהמשרד לסלון ברוגע?',
+            who='מיועד להורים עובדים שמרגישים שהסמכות שלהם מתערערת כי הם "לא נמצאים מספיק"')
+SERIES = dict(kick='סדרה · 3 מפגשים', h='סדרת "הורים לצמודים"',
+              items=[('ניובורן בצמידות', 'לפענח את התינוק בתוך הבית העמוס (ליווי לאחר לידה)'),
+                     ('שניים על הידיים', 'ניהול הבית עם ילדים צמודים'),
+                     ('סטופ למלחמות', 'ביסוס סמכות, שיתוף פעולה ומניעת קנאת אחים (ניתן להזמין כהרצאה ממוקדת או כסדנה תהליכית למעמיקים)')],
+              who='הורים לילדים בהפרשים קטנים (עד שנתיים הפרש) או הורים שנמצאים בהריון שני צפוף')
+FLYER_WHERE = 'ניתן לקיים את כל המפגשים באופן פרונטלי במרכז או בהרצאות/סדנאות מקוונות ב-Zoom'
+FLYER_ABOUT = ['מדריכת הורים לגיל הרך ומומחית לליווי משפחות עם ילדים בצמידות. אני מביאה איתי שילוב ייחודי בין עשור של ניסיון בעולמות ה-HR, לבין ידע מקצועי עדכני בהדרכת הורים.',
+               'אני חיה את השטח כאמא לילדים בהפרש של שנה וחודש, ומנגישה להורים גישה יישומית וממוקדת שנועדה להחליף את מצב ה"הישרדות" במנהיגות הורית בטוחה.',
+               'הכלים שלי הם לא תיאורטיים, הם נולדו מתוך הצורך לנהל קריירה תובענית לצד בית פעיל ועמוס, והם מונגשים להורים בגובה העיניים ובצורה יישומית מהרגע הראשון.']
+
+# עוד נושאים: הצעות שנכתבו כאן (data-new). own=True: הכותרת היא של שקמה (שם השיטה, שם מאמר או נושא המפגש שלה).
 TALKS = [
  ('הורות בדאבל: מה עושים כששניהם צריכים אותך באותו רגע', True,
-  'ההרצאה המרכזית. למה מה שעבד עם ילד אחד מפסיק לעבוד כשיש שניים, ואיך מחליטים למי ניגשים קודם בלי להרגיש שמישהו נשאר מאחור.',
+  'למה מה שעבד עם ילד אחד מפסיק לעבוד כשיש שניים, ואיך מחליטים למי ניגשים קודם בלי להרגיש שמישהו נשאר מאחור.',
   'להורים לשני ילדים בהפרש קטן', 'double.html'),
- ('חוזרים לעבודה כשבבית מחכים שני קטנטנים', False,
-  'הרצאה לארגונים: מה עובר על הורה שחוזר מחופשת לידה כשיש בבית גם פעוט, ומה עוזר לו להגיע לעבודה ולחזור הביתה עם יותר שקט.',
-  'לעובדות ולעובדים, למנהלים ול-HR', None),
  ('להכין את הבכור לאח חדש', True,
   'איך להכין את הבכור לשינוי כדי שזה לא ינחת עליו כרעם ביום בהיר, אילו שינויים אפשר לפגוש אצלו לפני הלידה ואחריה, ואיך לעזור לו להסתגל למציאות החדשה.',
   'להורים בהיריון שני', 'lev.html'),
  ('שעת העומס: הערב עם שני ילדים קטנים', True,
   'ארוחה, מקלחת והרדמה כששניהם צריכים אותך יחד. על השעה שמסתבכת שוב ושוב, ומה אפשר לשנות בה.',
   'להורים לילדים עד גיל ארבע', 'hardamot-tzmudim.html'),
- ('גבול בלי מאבק, גם כשהם שניים', True,
-  'איך מציבים גבול לילד אחד כשהשני מסתכל, מחקה או בוכה באותו זמן.',
-  'להורים ולצוותי גנים', 'gvulot.html'),
 ]
 # למה דווקא שקמה, לעין של HR: עובדות מהביו שלה בדף הבית
 WHY = ['כמעט עשור בגיוס ובמשאבי אנוש בהייטק', 'תואר שני בייעוץ ארגוני', 'מדריכת הורים ויועצת שינה מוסמכת לגיל הרך',
@@ -76,8 +88,10 @@ WAY_ICON = {
 
 # מה חסר משקמה (מוצג רק בטיוטה)
 MISSING = ['איפה כבר הרצית, השתתפת בפאנל או ייעצת, ותמונות משם.',
-           'ההרצאות: חמש ההצעות כאן נכתבו בשבילך. לאשר, לשנות שמות או להחליף. בעיקר את ההרצאה לארגונים.',
-           'כמה זמן כל פורמט, באיזה אזור בארץ את מגיעה, והאם גם בזום.',
+           'הפלייר המלא (קובץ או טקסט): בצילום שקיבלנו הסוף של ״קצת עליי״ חתוך.',
+           'שתיים או שלוש שורות על כל הרצאה: מה ההורים לוקחים איתם הביתה. בעיקר על ״נוסחת האיזון״, כי זו ההרצאה שנשות HR יחפשו.',
+           'שלושת ״עוד נושאים״ הם הצעה שנכתבה בשבילך. לאשר, לשנות או למחוק.',
+           'כמה זמן נמשך כל מפגש.',
            'המלצה של מי שהזמינה אותך, שתי שורות מספיקות.',
            'מחיר: להציג, או ״הצעת מחיר לפי האירוע״.',
            'איך פונים: כרגע וואטסאפ ומייל. אפשר להחליף בטופס קצר שנשמר אצלך.']
@@ -107,11 +121,23 @@ body.hz-marks .hero h1[data-new]{overflow:hidden}
 .hz-talk p{margin:0 0 10px;color:#5A4B3E;line-height:1.75}
 .hz-talk .who{display:inline-block;background:var(--green-soft);color:#4F5C44;border-radius:99px;padding:3px 13px;font-size:.82rem}
 .hz-talk .more{margin-inline-start:12px;font-size:.86rem;color:var(--warm-deep)}
+.hz-where{margin:-14px 0 30px;font-weight:600;color:var(--ink)}
+.hz-talk.hz-main{border:2px solid var(--warm);padding:24px;counter-increment:none}
+.hz-talk.hz-main::before{display:none}
+.hz-talk .kick{display:inline-block;background:var(--warm);color:#fff;border-radius:99px;padding:3px 14px;font-size:.84rem;margin-bottom:10px}
+.hz-talk.hz-main h3{font-size:1.4rem}
+.hz-talk .aud{margin:10px 0 0;font-size:.95rem;color:#6E5D4E}
+.hz-ser{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.hz-ser li{background:var(--warm-soft);border-radius:14px;padding:12px 16px;line-height:1.65}
+.hz-ser li b{display:block;color:var(--ink)}
+.hz-ser li span{color:#5A4B3E}
+.hz-more{margin:0 0 4px;font-size:1.15rem}
+.hz-small{margin-top:12px}
 .hz-why{display:grid;gap:10px;margin:14px 0 0;padding:0;list-style:none}
 @media(min-width:720px){.hz-why{grid-template-columns:1fr 1fr}}
 .hz-why li{display:flex;gap:10px;align-items:flex-start;line-height:1.6}
 .hz-why li::before{content:"";flex:0 0 9px;height:9px;border-radius:50%;background:var(--warm);margin-top:9px}
-@media(max-width:520px){.hz-talk{padding:20px 18px;padding-top:66px}.hz-talk::before{inset-inline-start:18px;top:18px}}
+@media(max-width:520px){.hz-talk.hz-main{padding:20px 18px}.hz-talk{padding:20px 18px;padding-top:66px}.hz-talk::before{inset-inline-start:18px;top:18px}}
 .hz-sub{margin:0 0 6px;color:#6E5D4E}
 .hz-topics{display:grid;gap:12px;margin:16px 0 34px}
 @media(min-width:720px){.hz-topics{grid-template-columns:1fr 1fr}}
@@ -148,28 +174,37 @@ html += '<div class="wrap" id="main">\n' + crumb('הרצאות')
 # 1. פתיחה
 html += '''  <div class="hero">
 %(pola)s    <span class="badge"%(n)s>הרצאות, וובינרים ופאנלים</span>
-    <h1%(n)s>הרצאות להורים לילדים קטנים: לארגונים, לכנסים ולקהילות</h1>
+    <h1>%(h1)s</h1>
+    <p class="lead"><b>%(sub)s</b></p>
     <p class="lead">%(bio)s</p>
-    <p class="lead"%(n)s>אני מרצה על מה שכמעט לא מדברים עליו: החיים עם שני ילדים קטנים יחד, ואיך עושים את זה בלי להתפצל לשניים.</p>
     <p><a class="btn" href="%(wa)s" target="_blank" rel="noopener"%(n)s>להזמין הרצאה</a></p>
   </div>
-''' % dict(pola=pola_side('shk-bench', 'שקמה דגרי עם שני הילדים'), n=N, bio=BIO_PS[0], wa=WA)
+''' % dict(pola=pola_side('shk-bench', 'שקמה דגרי עם שני הילדים'), n=N, bio=BIO_PS[0], wa=WA, h1=FLYER_H1, sub=FLYER_SUB)
 
 # 2. למי
 html += '  <h2 class="hz-h"%s>למי אני מרצה</h2>\n  <div class="hz-ways">\n' % N
 for k, h, d in AUD:
     html += '    <div class="hz-way rv">%s<h3%s>%s</h3><p%s>%s</p></div>\n' % (WAY_ICON[k], N, h, N, d)
 html += '  </div>\n  <ul class="hz-fmt"%s>%s</ul>\n' % (N, ''.join('<li>%s</li>' % f for f in FORMATS))
+html += '  <p class="hz-where">%s</p>\n' % FLYER_WHERE
 
-# 3. ההרצאות
+# 3. ההרצאות: קודם שני המסלולים מהפלייר של שקמה, אחריהם ההצעות
 html += '  <h2 class="hz-h"%s>ההרצאות</h2>\n  <div class="hz-talks">\n' % N
+html += ('    <div class="hz-talk hz-main rv"><span class="kick">%(kick)s</span><h3>%(h)s</h3>'
+         '<p class="aud"><b>קהל יעד:</b> %(who)s</p></div>\n') % FLAG
+html += ('    <div class="hz-talk hz-main rv"><span class="kick">%s</span><h3>%s</h3><ol class="hz-ser">%s</ol>'
+         '<p class="aud"><b>קהל יעד:</b> %s</p></div>\n') % (
+    SERIES['kick'], SERIES['h'],
+    ''.join('<li><b>מפגש %d: "%s"</b><span>%s</span></li>' % (i + 1, a, b) for i, (a, b) in enumerate(SERIES['items'])),
+    SERIES['who'])
+html += '  </div>\n  <h3 class="hz-more"%s>עוד נושאים שאפשר להזמין</h3>\n  <div class="hz-talks hz-small">\n' % N
 for h, own, d, who, link in TALKS:
     more = ('<a class="more" href="%s"%s>לקרוא עוד על הנושא</a>' % (link, N)) if link else ''
     html += '    <div class="hz-talk rv"><h3%s>%s</h3><p%s>%s</p><span class="who"%s>%s</span>%s</div>\n' % ('' if own else N, h, N, d, N, who, more)
 html += '  </div>\n'
 
 # 3ב. למה אני (עובדות מהביו)
-html += csec('hand', 'למה להזמין דווקא אותי', '    <ul class="hz-why">%s</ul>\n' % ''.join('<li>%s</li>' % w for w in WHY)).replace('<h2>למה', '<h2%s>למה' % N)
+html += csec('hand', 'למה להזמין דווקא אותי', p(*FLYER_ABOUT) + '    <ul class="hz-why">%s</ul>\n' % ''.join('<li>%s</li>' % w for w in WHY)).replace('<h2>למה', '<h2%s>למה' % N)
 
 # 4. מי אני
 html += '''  <div class="csec rv" style="background:var(--warm-soft);border-color:#EBD9CC">
