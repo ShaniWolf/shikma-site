@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""lo-levad.html: טיוטה מוסתרת, ״כשהשגרה נשברת״ (שני, 2.1.2027, בזמן סבב מלחמה). ממתין לטקסט ולאישור של שקמה.
+"""aten-lo-levad.html: טיוטה מוסתרת, ״כשהשגרה נשברת״ (שני, 2.1.2027, בזמן סבב מלחמה). ממתין לטקסט ולאישור של שקמה.
 המטרה: להיות שם בשביל ההורים כשהם בבית עם שני קטנטנים, ולהוביל למתנות החינמיות, לקהילה ולמדריך.
 noindex, לא במפת האתר, לא מקושר.
 **שקמה לא כתבה כלום על מלחמה, אזעקות או מרחב מוגן** (חיפוש ב-Drive, במייל ובאתר, 2.1.2027). לכן:
@@ -109,10 +109,10 @@ body.sg-marks [data-new]{outline:2px dashed #C9962B;outline-offset:3px;backgroun
 </style>
 '''
 
-html = head('כשהשגרה נשברת: שני קטנטנים בבית (טיוטה)', 'טיוטה לעיון, לא לפרסום.', 'lo-levad.html', body_class='cpage')
+html = head('כשהשגרה נשברת: שני קטנטנים בבית (טיוטה)', 'טיוטה לעיון, לא לפרסום.', 'aten-lo-levad.html', body_class='cpage')
 html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex, nofollow">', 1)
 html = html.replace('</head>', CSS + '</head>', 1)
-html += ('\n<div class="sg-draft"><span>טיוטה לשקמה. העמוד הזה לא פומבי ולא מקושר מהאתר. <a href="#miss" style="color:#FFD9C4">מה חסר ממך, בסוף העמוד</a></span>'
+html += ('\n<div class="sg-draft"><span>טיוטה לשקמה. העמוד הזה לא פומבי ולא מקושר מהאתר. <a href="#le-shikma" style="color:#FFD9C4">מה חסר ממך, בסוף העמוד</a></span>'
          '<button type="button" id="sgmarks" aria-pressed="false">לסמן מה לא שקמה כתבה</button></div>\n')
 html += header()
 html += '<div class="wrap" id="main">\n' + crumb('אתן לא לבד')
@@ -124,11 +124,11 @@ html += '''  <div class="sg-hero">
     <p class="big"%s>אני כאן איתכן.</p>
     <p class="lead"%s>שניהם בבית, השגרה נשברה, ואת צריכה להחזיק את כולם. אספתי כאן דברים קטנים שיכולים לעזור עכשיו, ואת הקהילה שלנו.</p>
     <div><a class="btn" href="%s" target="_blank" rel="noopener">אני רוצה להצטרף לקהילה</a>
-    <a class="sec" href="#gifts"%s>או קודם משהו קטן שיציל לי את היום ↓</a></div>
+    <a class="sec" href="#matanot"%s>או קודם משהו קטן שיציל לי את היום ↓</a></div>
   </div>
 ''' % (polaroid('shk-sofa', 'שקמה על הספה עם יובל ותום'), N, N, N, N, WA_GROUP, N)
 
-html += '  <h2 class="sg-h" id="gifts"%s>דברים קטנים שיכולים לעזור עכשיו</h2>\n  <p class="sg-sub"%s>בלי עלות. בוחרים את מה שהכי קרוב לרגע שלכם.</p>\n  <div class="sg-gifts">\n' % (N, N)
+html += '  <h2 class="sg-h" id="matanot"%s>דברים קטנים שיכולים לעזור עכשיו</h2>\n  <p class="sg-sub"%s>בלי עלות. בוחרים את מה שהכי קרוב לרגע שלכם.</p>\n  <div class="sg-gifts">\n' % (N, N)
 for f, ic, go in GIFTS:
     h, d = h1_and_desc(f)
     html += '    <a class="sg-gift rv" href="%s"><span class="si">%s</span><h3>%s</h3><span class="go"%s>%s</span></a>\n' % (f, ICON[ic], h, N, go)
@@ -160,7 +160,7 @@ html += '''
     <a class="btn" href="double.html">להכיר את ״הורות בדאבל״</a>
   </div>
 '''
-html += '''  <div class="sg-miss" id="miss">
+html += '''  <div class="sg-miss" id="le-shikma">
     <h2>שקמה, מה חסר כאן ממך</h2>
     <p>עוד לא כתבת על מלחמה, אזעקות או ימים בבית, אז לא המצאנו. הכותרת ״אתן לא לבד. אני כאן איתכן.״ והפתיחה נכתבו כאן, והמשפטים בחלק הכהה הם שלך, אבל כתבת אותם על הסתגלות לגן, לידת אח ופרידה ממוצץ. תבדקי אם הם מתאימים גם לכאן. ומה שיהפוך את העמוד הזה לשלך:</p>
     <ul>%s</ul>
@@ -174,4 +174,4 @@ b.addEventListener('click',function(){var on=document.body.classList.toggle('sg-
 </body>
 </html>
 '''
-write('lo-levad.html', html)
+write('aten-lo-levad.html', html)
