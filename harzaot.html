@@ -63,11 +63,23 @@ body.hz-marks .hero h1[data-new]{overflow:hidden}
 .hz-talk p{margin:0 0 10px;color:#5A4B3E;line-height:1.75}
 .hz-talk .who{display:inline-block;background:var(--green-soft);color:#4F5C44;border-radius:99px;padding:3px 13px;font-size:.82rem}
 .hz-talk .more{margin-inline-start:12px;font-size:.86rem;color:var(--warm-deep)}
+.hz-where{margin:-14px 0 30px;font-weight:600;color:var(--ink)}
+.hz-talk.hz-main{border:2px solid var(--warm);padding:24px;counter-increment:none}
+.hz-talk.hz-main::before{display:none}
+.hz-talk .kick{display:inline-block;background:var(--warm);color:#fff;border-radius:99px;padding:3px 14px;font-size:.84rem;margin-bottom:10px}
+.hz-talk.hz-main h3{font-size:1.4rem}
+.hz-talk .aud{margin:10px 0 0;font-size:.95rem;color:#6E5D4E}
+.hz-ser{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.hz-ser li{background:var(--warm-soft);border-radius:14px;padding:12px 16px;line-height:1.65}
+.hz-ser li b{display:block;color:var(--ink)}
+.hz-ser li span{color:#5A4B3E}
+.hz-more{margin:0 0 4px;font-size:1.15rem}
+.hz-small{margin-top:12px}
 .hz-why{display:grid;gap:10px;margin:14px 0 0;padding:0;list-style:none}
 @media(min-width:720px){.hz-why{grid-template-columns:1fr 1fr}}
 .hz-why li{display:flex;gap:10px;align-items:flex-start;line-height:1.6}
 .hz-why li::before{content:"";flex:0 0 9px;height:9px;border-radius:50%;background:var(--warm);margin-top:9px}
-@media(max-width:520px){.hz-talk{padding:20px 18px;padding-top:66px}.hz-talk::before{inset-inline-start:18px;top:18px}}
+@media(max-width:520px){.hz-talk.hz-main{padding:20px 18px}.hz-talk{padding:20px 18px;padding-top:66px}.hz-talk::before{inset-inline-start:18px;top:18px}}
 .hz-sub{margin:0 0 6px;color:#6E5D4E}
 .hz-topics{display:grid;gap:12px;margin:16px 0 34px}
 @media(min-width:720px){.hz-topics{grid-template-columns:1fr 1fr}}
@@ -115,9 +127,9 @@ body.hz-marks .hero h1[data-new]{overflow:hidden}
   <div class="hero">
     <div class="pola-side rv"><div class="polaroid "><picture class=""><source type="image/webp" srcset="assets/photos/shk-bench-420.webp 420w, assets/photos/shk-bench-800.webp 800w" sizes="(max-width:760px) 170px, 230px"><img src="assets/photos/shk-bench-800.jpg" srcset="assets/photos/shk-bench-420.jpg 420w, assets/photos/shk-bench-800.jpg 800w" sizes="(max-width:760px) 170px, 230px" alt="שקמה דגרי עם שני הילדים" loading="lazy"></picture></div></div>
     <span class="badge" data-new>הרצאות, וובינרים ופאנלים</span>
-    <h1 data-new>הרצאות להורים לילדים קטנים: לארגונים, לכנסים ולקהילות</h1>
+    <h1>הרצאות וסדנאות להורים לילדים בגיל הרך</h1>
+    <p class="lead"><b>כלים פרקטיים לחיזוק הסמכות ההורית והחיבור המשפחתי</b></p>
     <p class="lead">אני שקמה דגרי, מדריכת הורים ויועצת שינה מוסמכת לגיל הרך, ואמא ליובל ולתום, צמודים בהפרש של שנה וחודש.</p>
-    <p class="lead" data-new>אני מרצה על מה שכמעט לא מדברים עליו: החיים עם שני ילדים קטנים יחד, ואיך עושים את זה בלי להתפצל לשניים.</p>
     <p><a class="btn" href="https://wa.me/972528594469?text=%D7%94%D7%99%D7%99%20%D7%A9%D7%A7%D7%9E%D7%94%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%90%D7%95%D7%AA%D7%9A%20%D7%9C%D7%90%D7%99%D7%A8%D7%95%D7%A2" target="_blank" rel="noopener" data-new>להזמין הרצאה</a></p>
   </div>
   <h2 class="hz-h" data-new>למי אני מרצה</h2>
@@ -127,16 +139,23 @@ body.hz-marks .hero h1[data-new]{overflow:hidden}
     <div class="hz-way rv"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="15" cy="16" r="6" fill="#B4694E"/><circle cx="33" cy="16" r="6" fill="#7D8C6E"/><path d="M6 38v-3a9 9 0 0 1 18 0v3M24 38v-3a9 9 0 0 1 18 0v3" fill="none" stroke="#3A3128" stroke-width="2.4" stroke-linecap="round"/></svg><h3 data-new>לקהילות, לגנים ולמרכזי הורות</h3><p data-new>ערב הורים, מפגש לקהילת אימהות או סדנה קטנה, עם זמן לשאלות מהבית של כל אחת.</p></div>
   </div>
   <ul class="hz-fmt" data-new><li>הרצאה פרונטלית</li><li>וובינר בזום</li><li>Lunch & Learn</li><li>סדנה קטנה</li><li>פאנל</li><li>ייעוץ אישי קצר בכנס</li></ul>
+  <p class="hz-where">ניתן לקיים את כל המפגשים באופן פרונטלי במרכז או בהרצאות/סדנאות מקוונות ב-Zoom</p>
   <h2 class="hz-h" data-new>ההרצאות</h2>
   <div class="hz-talks">
-    <div class="hz-talk rv"><h3>הורות בדאבל: מה עושים כששניהם צריכים אותך באותו רגע</h3><p data-new>ההרצאה המרכזית. למה מה שעבד עם ילד אחד מפסיק לעבוד כשיש שניים, ואיך מחליטים למי ניגשים קודם בלי להרגיש שמישהו נשאר מאחור.</p><span class="who" data-new>להורים לשני ילדים בהפרש קטן</span><a class="more" href="double.html" data-new>לקרוא עוד על הנושא</a></div>
-    <div class="hz-talk rv"><h3 data-new>חוזרים לעבודה כשבבית מחכים שני קטנטנים</h3><p data-new>הרצאה לארגונים: מה עובר על הורה שחוזר מחופשת לידה כשיש בבית גם פעוט, ומה עוזר לו להגיע לעבודה ולחזור הביתה עם יותר שקט.</p><span class="who" data-new>לעובדות ולעובדים, למנהלים ול-HR</span></div>
+    <div class="hz-talk hz-main rv"><span class="kick">הרצאת הדגל להורים עובדים</span><h3>נוסחת האיזון: איך חוצים את הגשר מהמשרד לסלון ברוגע?</h3><p class="aud"><b>קהל יעד:</b> מיועד להורים עובדים שמרגישים שהסמכות שלהם מתערערת כי הם "לא נמצאים מספיק"</p></div>
+    <div class="hz-talk hz-main rv"><span class="kick">סדרה · 3 מפגשים</span><h3>סדרת "הורים לצמודים"</h3><ol class="hz-ser"><li><b>מפגש 1: "ניובורן בצמידות"</b><span>לפענח את התינוק בתוך הבית העמוס (ליווי לאחר לידה)</span></li><li><b>מפגש 2: "שניים על הידיים"</b><span>ניהול הבית עם ילדים צמודים</span></li><li><b>מפגש 3: "סטופ למלחמות"</b><span>ביסוס סמכות, שיתוף פעולה ומניעת קנאת אחים (ניתן להזמין כהרצאה ממוקדת או כסדנה תהליכית למעמיקים)</span></li></ol><p class="aud"><b>קהל יעד:</b> הורים לילדים בהפרשים קטנים (עד שנתיים הפרש) או הורים שנמצאים בהריון שני צפוף</p></div>
+  </div>
+  <h3 class="hz-more" data-new>עוד נושאים שאפשר להזמין</h3>
+  <div class="hz-talks hz-small">
+    <div class="hz-talk rv"><h3>הורות בדאבל: מה עושים כששניהם צריכים אותך באותו רגע</h3><p data-new>למה מה שעבד עם ילד אחד מפסיק לעבוד כשיש שניים, ואיך מחליטים למי ניגשים קודם בלי להרגיש שמישהו נשאר מאחור.</p><span class="who" data-new>להורים לשני ילדים בהפרש קטן</span><a class="more" href="double.html" data-new>לקרוא עוד על הנושא</a></div>
     <div class="hz-talk rv"><h3>להכין את הבכור לאח חדש</h3><p data-new>איך להכין את הבכור לשינוי כדי שזה לא ינחת עליו כרעם ביום בהיר, אילו שינויים אפשר לפגוש אצלו לפני הלידה ואחריה, ואיך לעזור לו להסתגל למציאות החדשה.</p><span class="who" data-new>להורים בהיריון שני</span><a class="more" href="lev.html" data-new>לקרוא עוד על הנושא</a></div>
     <div class="hz-talk rv"><h3>שעת העומס: הערב עם שני ילדים קטנים</h3><p data-new>ארוחה, מקלחת והרדמה כששניהם צריכים אותך יחד. על השעה שמסתבכת שוב ושוב, ומה אפשר לשנות בה.</p><span class="who" data-new>להורים לילדים עד גיל ארבע</span><a class="more" href="hardamot-tzmudim.html" data-new>לקרוא עוד על הנושא</a></div>
-    <div class="hz-talk rv"><h3>גבול בלי מאבק, גם כשהם שניים</h3><p data-new>איך מציבים גבול לילד אחד כשהשני מסתכל, מחקה או בוכה באותו זמן.</p><span class="who" data-new>להורים ולצוותי גנים</span><a class="more" href="gvulot.html" data-new>לקרוא עוד על הנושא</a></div>
   </div>
   <div class="csec rv">
     <div class="chead"><span class="si"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 26V13a3 3 0 0 1 6 0v9" fill="none" stroke="#B4694E" stroke-width="3.4" stroke-linecap="round"/><path d="M20 22v-5a3 3 0 0 1 6 0v5M26 18a3 3 0 0 1 6 0v6M32 22a3 3 0 0 1 6 0v9c0 6-4 11-11 11h-3c-4 0-6.5-1.6-8.6-4.6L9 31a3 3 0 0 1 5-3.4l2 2.6" fill="none" stroke="#B4694E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" fill="#7A8B6F"/></svg></span><div class="tx"><h2 data-new>למה להזמין דווקא אותי</h2></div></div>
+    <p>מדריכת הורים לגיל הרך ומומחית לליווי משפחות עם ילדים בצמידות. אני מביאה איתי שילוב ייחודי בין עשור של ניסיון בעולמות ה-HR, לבין ידע מקצועי עדכני בהדרכת הורים.</p>
+    <p>אני חיה את השטח כאמא לילדים בהפרש של שנה וחודש, ומנגישה להורים גישה יישומית וממוקדת שנועדה להחליף את מצב ה"הישרדות" במנהיגות הורית בטוחה.</p>
+    <p>הכלים שלי הם לא תיאורטיים, הם נולדו מתוך הצורך לנהל קריירה תובענית לצד בית פעיל ועמוס, והם מונגשים להורים בגובה העיניים ובצורה יישומית מהרגע הראשון.</p>
     <ul class="hz-why"><li>כמעט עשור בגיוס ובמשאבי אנוש בהייטק</li><li>תואר שני בייעוץ ארגוני</li><li>מדריכת הורים ויועצת שינה מוסמכת לגיל הרך</li><li>אמא לצמודים בהפרש של שנה וחודש</li><li>מנהלת קהילה של יותר מ־300 הורים לצמודים</li></ul>
   </div>
   <div class="csec rv" style="background:var(--warm-soft);border-color:#EBD9CC">
@@ -164,8 +183,10 @@ body.hz-marks .hero h1[data-new]{overflow:hidden}
     <p><b>מה עוד צריך ממך כדי להעלות את העמוד:</b></p>
     <ul class="plain">
       <li>איפה כבר הרצית, השתתפת בפאנל או ייעצת, ותמונות משם.</li>
-      <li>ההרצאות: חמש ההצעות כאן נכתבו בשבילך. לאשר, לשנות שמות או להחליף. בעיקר את ההרצאה לארגונים.</li>
-      <li>כמה זמן כל פורמט, באיזה אזור בארץ את מגיעה, והאם גם בזום.</li>
+      <li>הפלייר המלא (קובץ או טקסט): בצילום שקיבלנו הסוף של ״קצת עליי״ חתוך.</li>
+      <li>שתיים או שלוש שורות על כל הרצאה: מה ההורים לוקחים איתם הביתה. בעיקר על ״נוסחת האיזון״, כי זו ההרצאה שנשות HR יחפשו.</li>
+      <li>שלושת ״עוד נושאים״ הם הצעה שנכתבה בשבילך. לאשר, לשנות או למחוק.</li>
+      <li>כמה זמן נמשך כל מפגש.</li>
       <li>המלצה של מי שהזמינה אותך, שתי שורות מספיקות.</li>
       <li>מחיר: להציג, או ״הצעת מחיר לפי האירוע״.</li>
       <li>איך פונים: כרגע וואטסאפ ומייל. אפשר להחליף בטופס קצר שנשמר אצלך.</li>

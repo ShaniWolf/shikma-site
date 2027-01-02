@@ -181,14 +181,25 @@ gtag('config', 'G-XQ1HEQR5HK');
 .lp-bonus .big{font-family:'Varela Round',sans-serif;font-size:clamp(1.9rem,7.4vw,2.7rem);line-height:1.2;color:#fff;margin:0 0 22px}
 .lp-bonus .map{background:#fff;color:var(--ink);border-radius:18px;padding:20px 22px 6px;text-align:right}
 .lp-bonus .map p{line-height:1.75;margin:0 0 16px}
-.lp-offer{background:var(--warm-soft);border:1px solid #EBD9CC;border-radius:20px;padding:18px 20px 16px;margin:18px 0 20px;text-align:center;clear:both}
+.lp-offer{background:var(--warm-soft);border:2px solid var(--warm);border-radius:20px;padding:18px 20px 16px;margin:18px 0 20px;text-align:center;clear:both}
 .lp-offer .line{font-weight:500;color:var(--ink);margin:0 0 6px;line-height:1.6}
 .lp-offer .price,.lp-get .price{font-family:'Varela Round',sans-serif;font-size:2.1rem;color:var(--warm-deep);display:block;margin:2px 0 12px}
 .lp-offer .btn{max-width:420px;width:100%;box-sizing:border-box}
-.lp-get{background:#fff;border:1px solid #EBD9CC;border-radius:18px;padding:18px 20px 12px;margin:18px auto 20px;max-width:460px}
-.lp-get h3{margin:0 0 8px;font-size:1.1rem}
-.lp-get p{margin:0 0 8px;line-height:1.65}
-.lp-get .price{font-size:2.4rem;margin:8px 0 8px}
+.lp-get{background:linear-gradient(160deg,#B4694E 0%,#8F4E37 100%);color:#fff;border-radius:24px;padding:26px 20px 18px;margin:22px auto 20px;max-width:520px;box-shadow:0 18px 48px rgba(154,85,64,.28)}
+.lp-get h3{margin:0 0 10px;font-size:1.5rem;color:#fff}
+.lp-get p{margin:0 0 10px;line-height:1.65;font-size:1.08rem;color:#fff}
+.lp-get .item{font-family:'Varela Round',sans-serif;font-size:1.45rem;margin:0}
+.lp-get .plus{font-family:'Varela Round',sans-serif;font-size:1.8rem;line-height:1;margin:2px 0 8px;color:#FBE9DF}
+.lp-get .price{font-size:3.2rem;color:#fff;margin:14px 0 10px}
+.lp-get .btn{background:#fff;color:var(--warm-deep);max-width:420px;width:100%;box-sizing:border-box;margin:8px 0 12px;font-size:1.08rem}
+.lp-get .btn:hover{background:#FBE9DF;color:var(--warm-deep)}
+.cnext .lp-get .btn-note{color:#FBE9DF;font-size:.92rem}
+.lp-gift{background:#fff;border-radius:18px;padding:22px 16px 16px;margin:14px 0 14px;position:relative;text-align:center;box-shadow:0 8px 22px rgba(154,85,64,.14)}
+.lp-gift .tag{position:absolute;top:-13px;right:50%;transform:translateX(50%);background:var(--warm-deep);color:#fff;border-radius:99px;padding:3px 16px;font-size:.9rem;font-weight:700;white-space:nowrap}
+.lp-gift .g{display:block;font-size:2.2rem;line-height:1.2}
+.lp-gift b{display:block;font-family:'Varela Round',sans-serif;font-weight:400;font-size:clamp(1.45rem,6vw,1.9rem);line-height:1.3;color:var(--warm-deep);margin:2px 0 4px}
+.lp-gift .sub{display:block;color:var(--ink);font-size:1rem;line-height:1.55}
+.lp-get .lp-gift .tag{background:#3A3128}
 .lp-wa{display:inline-block;font-size:.9rem;color:var(--soft);border:1px solid var(--line);border-radius:99px;padding:7px 20px;text-decoration:none;background:#fff}
 .lp-wa:hover{color:var(--warm-deep);border-color:var(--warm)}
 </style>
@@ -220,7 +231,7 @@ gtag('config', 'G-XQ1HEQR5HK');
     <h1>הורות בדאבל</h1>
     <p class="lead"><b>שניהם צריכים אתכם יחד. אתם לא צריכים להמשיך לנחש למי לגשת ומה לעשות.</b></p>
     <div class="lp-offer">
-      <p class="line">כולל הטבה בלעדית: חצי שעה איתי בזום במתנה, לשאלות על המדריך ועל הרגעים בבית.</p>
+      <div class="lp-gift"><span class="tag">כולל הטבה בלעדית</span><span class="g" aria-hidden="true">🎁</span><b>חצי שעה איתי בזום במתנה</b><span class="sub">לשאלות על המדריך ועל הרגעים בבית</span></div>
       <span class="price">297 ₪</span>
       <a class="btn" href="https://pay360.isracard.co.il/CustomerPayment/GenericURL?SaleId=14b90ec3-5326-ff63-b8db-008456646f4e">אני רוצה את המדריך + חצי שעה איתך</a>
       <p class="btn-note">בלחיצה על כפתור הרכישה אתם מאשרים שקראתם והסכמתם ל<a href="terms.html">תנאי השימוש, הרכישה, האספקה והביטולים</a> ול<a href="privacy.html">מדיניות הפרטיות</a>.</p>
@@ -388,13 +399,14 @@ gtag('config', 'G-XQ1HEQR5HK');
     <p>"הורות בדאבל" יעזור לכם לפעול עם יותר בהירות, פחות ניחושים ופחות אשמה בסוף היום.</p>
     <div class="lp-get">
       <h3>מה מקבלים?</h3>
-      <p>מדריך "הורות בדאבל"</p>
-      <p>+ הטבה בלעדית: חצי שעה איתי בזום במתנה, לשאלות על המדריך ועל הרגעים בבית</p>
+      <p class="item">מדריך "הורות בדאבל"</p>
+      <p class="plus" aria-hidden="true">+</p>
+      <div class="lp-gift"><span class="tag">הטבה בלעדית</span><span class="g" aria-hidden="true">🎁</span><b>חצי שעה איתי בזום במתנה</b><span class="sub">לשאלות על המדריך ועל הרגעים בבית</span></div>
       <span class="price">297 ₪</span>
       <p>במחיר של עוד משחק אחד שיישכח בפינה, את מקבלת את המדריך המלא "הורות בדאבל" + חצי שעה אישית איתי במתנה. רק החצי שעה שווה לבדה הרבה יותר.</p>
+      <a class="btn" href="https://pay360.isracard.co.il/CustomerPayment/GenericURL?SaleId=14b90ec3-5326-ff63-b8db-008456646f4e">אני רוצה את המדריך + חצי שעה איתך</a>
       <p class="btn-note">את החצי שעה אפשר לקבוע עד חודש מיום רכישת המדריך.</p>
     </div>
-    <a class="btn" href="https://pay360.isracard.co.il/CustomerPayment/GenericURL?SaleId=14b90ec3-5326-ff63-b8db-008456646f4e">אני רוצה את המדריך + חצי שעה איתך</a>
     <p class="btn-note">כלים ברורים שאפשר לחזור אליהם בדיוק ברגעים שבהם תצטרכו אותם.</p>
     <p class="btn-note">בלחיצה על כפתור הרכישה אתם מאשרים שקראתם והסכמתם ל<a href="terms.html">תנאי השימוש, הרכישה, האספקה והביטולים</a> ול<a href="privacy.html">מדיניות הפרטיות</a>.</p>
   </div>
