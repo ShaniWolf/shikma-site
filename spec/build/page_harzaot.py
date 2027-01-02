@@ -79,7 +79,7 @@ TALKS = [
 ]
 # למה דווקא שקמה, לעין של HR: עובדות מהביו שלה בדף הבית
 WHY = ['כמעט עשור בגיוס ובמשאבי אנוש בהייטק', 'תואר שני בייעוץ ארגוני', 'מדריכת הורים ויועצת שינה מוסמכת לגיל הרך',
-       'אמא לצמודים בהפרש של שנה וחודש', 'מנהלת קהילה למאות הורים בסיטואציות דומות']
+       'אמא לצמודים בהפרש של שנה וחודש', 'מנהלת קהילה של יותר מ־300 הורים לילדים צמודים (בהפרש של עד שנתיים)']
 WAY_ICON = {
  'mic': '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="18" y="7" width="12" height="20" rx="6" fill="#B4694E"/><path d="M12 23a12 12 0 0 0 24 0M24 35v6M17 41h14" fill="none" stroke="#7D8C6E" stroke-width="2.6" stroke-linecap="round"/></svg>',
  'org': '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="9" width="18" height="31" rx="3" fill="#B4694E"/><rect x="27" y="19" width="12" height="21" rx="3" fill="#7D8C6E"/><path d="M14 16h3M20 16h3M14 23h3M20 23h3M14 30h3M20 30h3M31 26h4M31 32h4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>',
