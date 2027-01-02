@@ -50,20 +50,28 @@ body.sg-marks [data-new]{outline:2px dashed #C9962B;outline-offset:3px;backgroun
 .sg-miss{background:#FFF6DA;border:2px dashed #C9962B;border-radius:20px;padding:20px 22px;margin:26px 0}
 .sg-miss h2{margin:0 0 8px;font-size:1.15rem}
 .sg-miss ul{margin:8px 0 0;padding-inline-start:20px;line-height:1.8}
-.sg-quotes{display:grid;gap:14px;margin:12px 0 30px}
-@media(min-width:720px){.sg-quotes{grid-template-columns:1fr 1fr}}
-.sg-q{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 22px 16px;margin:0}
-.sg-q p{font-family:'Varela Round',sans-serif;font-size:1.08rem;line-height:1.65;color:var(--warm-deep);margin:0 0 10px}
-.sg-q footer{font-size:.8rem;color:var(--soft);background:none;padding:0;margin:0}
-.sg-grid{display:grid;gap:14px;margin:12px 0 30px}
-@media(min-width:720px){.sg-grid{grid-template-columns:1fr 1fr}}
-.sg-card{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;text-decoration:none;color:inherit;transition:transform .18s ease,box-shadow .18s ease}
-.sg-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(58,49,40,.08)}
-.sg-card .si{flex:none;display:flex;width:46px;height:46px;border-radius:14px;background:var(--warm-soft);align-items:center;justify-content:center}
-.sg-card .si svg{width:28px;height:28px}
-.sg-card h3{margin:0 0 4px;font-size:1.05rem;line-height:1.45;color:var(--ink)}
-.sg-card p{margin:0;font-size:.9rem;line-height:1.65;color:#6E5D4E}
-.sg-card .free{display:inline-block;font-size:.75rem;background:var(--green-soft);color:#5C6B52;border-radius:99px;padding:1px 10px;margin-bottom:6px}
+.sg-quotes{display:grid;grid-template-columns:1fr 1fr;gap:30px 18px;margin:22px 0 10px;padding:0;list-style:none}
+@media(min-width:760px){.sg-quotes{grid-template-columns:repeat(3,1fr);gap:40px 28px}}
+.sg-q{text-align:center;margin:0;padding:0}
+.sg-q .si,.sg-gift .si{display:flex;width:72px;height:72px;margin:0 auto 12px;align-items:center;justify-content:center;background:var(--warm-soft);border-radius:58% 42% 55% 45%/48% 56% 44% 52%}
+.sg-q:nth-child(2n) .si,.sg-gift:nth-child(2n) .si{background:var(--green-soft);border-radius:44% 56% 42% 58%/55% 45% 55% 45%}
+.sg-q .si svg,.sg-gift .si svg{width:38px;height:38px}
+.sg-q p{font-family:'Varela Round',sans-serif;font-size:1.12rem;line-height:1.5;color:var(--warm-deep);margin:0;text-wrap:balance}
+@media(min-width:760px){.sg-q p{font-size:1.25rem}}
+.sg-src{text-align:center;font-size:.82rem;color:var(--soft);margin:18px 0 34px}
+.sg-gifts{display:grid;grid-template-columns:1fr 1fr;gap:26px 16px;margin:18px 0 34px}
+@media(min-width:760px){.sg-gifts{grid-template-columns:repeat(4,1fr)}}
+.sg-gift{text-align:center;text-decoration:none;color:inherit;display:block}
+.sg-gift .si{width:84px;height:84px;transition:transform .2s ease}
+.sg-gift:hover .si{transform:scale(1.07) rotate(-4deg)}
+.sg-gift h3{margin:0 0 6px;font-size:1.02rem;line-height:1.4;color:var(--ink);text-wrap:balance}
+.sg-gift .go{font-size:.86rem;color:var(--warm-deep);text-decoration:underline;text-underline-offset:3px}
+.sg-reads{list-style:none;margin:10px 0 34px;padding:0}
+.sg-reads li{border-bottom:1px solid var(--line)}
+.sg-reads a{display:flex;gap:12px;align-items:center;padding:14px 2px;text-decoration:none;color:var(--ink);font-size:1.02rem;line-height:1.45}
+.sg-reads a:hover{color:var(--warm-deep)}
+.sg-reads svg{flex:none;width:26px;height:26px}
+.sg-reads .ar{margin-inline-start:auto;color:var(--warm)}
 .kpop,.kbub,.hch{display:none !important}
 </style>
 </head>
@@ -102,22 +110,22 @@ body.sg-marks [data-new]{outline:2px dashed #C9962B;outline-offset:3px;backgroun
   </div>
   <h2 class="sg-h" data-new>דברים קטנים שיכולים לעזור עכשיו</h2>
   <p class="sg-sub" data-new>בלי עלות. בוחרים את מה שהכי קרוב לרגע שלכם.</p>
-  <div class="sg-grid">
-    <a class="sg-card rv" href="both-now.html"><span class="si"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="8" width="28" height="34" rx="5" fill="#F6E9E1"/><rect x="17" y="16" width="14" height="3.2" rx="1.6" fill="#B4694E"/><rect x="17" y="23" width="14" height="3.2" rx="1.6" fill="#B4694E"/><rect x="17" y="30" width="9" height="3.2" rx="1.6" fill="#7A8B6F"/><rect x="18" y="4" width="12" height="7" rx="2.5" fill="#7A8B6F"/></svg></span><span><span class="free">מתנה</span><h3>מה עושים כששניהם צריכים אותי עכשיו?</h3><p>צ׳קליסט קצר שיעזור לך לדעת למי לגשת קודם, מה לומר לילד שמחכה ומה לעשות כששני הילדים צריכים אותך יחד.</p></span></a>
-    <a class="sg-card rv" href="rush-hour.html"><span class="si"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16" fill="#F6E9E1"/><g class="an-tick" style="transform-origin:24px 24px"><rect x="22.6" y="13" width="2.8" height="12" rx="1.4" fill="#B4694E"/></g><rect x="24" y="22.6" width="9" height="2.8" rx="1.4" fill="#7A8B6F"/><circle cx="24" cy="24" r="2.6" fill="#8A4A37"/></svg></span><span><span class="free">מתנה</span><h3>שעת העומס בדאבל</h3><p>מיני־מדריך שיעזור לך להבין למה אותה שעה מסתבכת שוב ושוב ומה אפשר להכין, לקצר או לשנות מראש בבית עם שני קטנטנים.</p></span></a>
-    <a class="sg-card rv" href="quiz.html"><span class="si"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6.6" y="6.6" width="34.8" height="34.8" rx="11" fill="none" stroke="#B4694E" stroke-width="3.2"/><path d="M12 21c-.4 0-.8-.15-1.1-.44C6.7 16.9 3 13.6 3 9.9 3 6.9 5.3 4.6 8.2 4.6c1.5 0 2.9.66 3.8 1.72.9-1.06 2.3-1.72 3.8-1.72 2.9 0 5.2 2.3 5.2 5.3 0 3.7-3.7 7-7.9 10.66-.3.29-.7.44-1.1.44z" fill="#7A8B6F" transform="translate(10.2 9.3) scale(1.15)"/></svg></span><span><span class="free">מתנה</span><h3>איפה הדאבל פוגש אותך?</h3><p>שאלון קצר שיעזור לך לזהות מה יוצר אצלכם הכי הרבה עומס בהורות לשני קטנטנים ולקבל כלי ראשון שמתאים למה שקורה בבית.</p></span></a>
-    <a class="sg-card rv" href="lev.html"><span class="si"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c-8 0-14 5.6-14 13 0 4.1 1.9 7.4 4.6 9.7V38a2 2 0 0 0 2 2h14.8a2 2 0 0 0 2-2v-9.3C36.1 26.4 38 23.1 38 19c0-7.4-6-13-14-13z" fill="#F6E9E1"/><path class="an-beat" style="transform-origin:24px 20px" d="M24 27.5c-.3 0-.6-.12-.85-.34C19.9 24.2 17 21.6 17 18.7c0-2.3 1.8-4.1 4.1-4.1 1.2 0 2.3.5 3 1.35.7-.85 1.8-1.35 3-1.35 2.3 0 4.1 1.8 4.1 4.1 0 2.9-2.9 5.5-6.15 8.46-.25.22-.55.34-.85.34z" fill="#B4694E"/><rect x="19" y="40" width="10" height="3.2" rx="1.6" fill="#7A8B6F"/></svg></span><span><span class="free">מתנה</span><h3>להכין את הלב</h3><p>מדריך חינם להורים לקראת הצטרפות אח או אחות: הכנות מההיריון, שלושה עוגנים למפגש הראשון, מה לומר ומה לא, ורגרסיה. נכתב במיוחד למשפחות עם הפרש קטן בין הילדים.</p></span></a>
+  <div class="sg-gifts">
+    <a class="sg-gift rv" href="both-now.html"><span class="si"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="8" width="28" height="34" rx="5" fill="#F6E9E1"/><rect x="17" y="16" width="14" height="3.2" rx="1.6" fill="#B4694E"/><rect x="17" y="23" width="14" height="3.2" rx="1.6" fill="#B4694E"/><rect x="17" y="30" width="9" height="3.2" rx="1.6" fill="#7A8B6F"/><rect x="18" y="4" width="12" height="7" rx="2.5" fill="#7A8B6F"/></svg></span><h3>מה עושים כששניהם צריכים אותי עכשיו?</h3><span class="go" data-new>לקבל במתנה</span></a>
+    <a class="sg-gift rv" href="rush-hour.html"><span class="si"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16" fill="#F6E9E1"/><g class="an-tick" style="transform-origin:24px 24px"><rect x="22.6" y="13" width="2.8" height="12" rx="1.4" fill="#B4694E"/></g><rect x="24" y="22.6" width="9" height="2.8" rx="1.4" fill="#7A8B6F"/><circle cx="24" cy="24" r="2.6" fill="#8A4A37"/></svg></span><h3>שעת העומס בדאבל</h3><span class="go" data-new>לקבל במתנה</span></a>
+    <a class="sg-gift rv" href="quiz.html"><span class="si"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6.6" y="6.6" width="34.8" height="34.8" rx="11" fill="none" stroke="#B4694E" stroke-width="3.2"/><path d="M12 21c-.4 0-.8-.15-1.1-.44C6.7 16.9 3 13.6 3 9.9 3 6.9 5.3 4.6 8.2 4.6c1.5 0 2.9.66 3.8 1.72.9-1.06 2.3-1.72 3.8-1.72 2.9 0 5.2 2.3 5.2 5.3 0 3.7-3.7 7-7.9 10.66-.3.29-.7.44-1.1.44z" fill="#7A8B6F" transform="translate(10.2 9.3) scale(1.15)"/></svg></span><h3>איפה הדאבל פוגש אותך?</h3><span class="go" data-new>לקבל במתנה</span></a>
+    <a class="sg-gift rv" href="lev.html"><span class="si"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c-8 0-14 5.6-14 13 0 4.1 1.9 7.4 4.6 9.7V38a2 2 0 0 0 2 2h14.8a2 2 0 0 0 2-2v-9.3C36.1 26.4 38 23.1 38 19c0-7.4-6-13-14-13z" fill="#F6E9E1"/><path class="an-beat" style="transform-origin:24px 20px" d="M24 27.5c-.3 0-.6-.12-.85-.34C19.9 24.2 17 21.6 17 18.7c0-2.3 1.8-4.1 4.1-4.1 1.2 0 2.3.5 3 1.35.7-.85 1.8-1.35 3-1.35 2.3 0 4.1 1.8 4.1 4.1 0 2.9-2.9 5.5-6.15 8.46-.25.22-.55.34-.85.34z" fill="#B4694E"/><rect x="19" y="40" width="10" height="3.2" rx="1.6" fill="#7A8B6F"/></svg></span><h3>להכין את הלב</h3><span class="go" data-new>לקבל במתנה</span></a>
   </div>
   <h2 class="sg-h" data-new>דברים שכתבתי על תקופות של שינוי</h2>
-  <div class="sg-quotes">
-    <blockquote class="sg-q rv"><p>בתקופות של שינוי, הילדים שלנו לא צריכים שנהיה מושלמים. הם צריכים לדעת שיש להם מקום בטוח לחזור אליו.</p><footer>מסר שבועי לקהילה, 5.9.2026, על הסתגלות לגן</footer></blockquote>
-    <blockquote class="sg-q rv"><p>אם פתאום בימים האלה יש יותר בכי, יותר היצמדות, יותר התפרצויות או יותר צורך בכן... לפעמים זו פשוט הדרך של הילדים לעבד שינוי.</p><footer>מסר שבועי לקהילה, 5.9.2026, על הסתגלות לגן</footer></blockquote>
-    <blockquote class="sg-q rv"><p>בעיקר הייתי מנסה עכשיו לא לשנות עוד דברים אם לא חייבים, לשמור ככל האפשר על עוגנים קבועים וצפויים, ולהמשיך לתת זמן להסתגל.</p><footer>תשובה לאמא בקהילה, 12.8.2026, אחרי לידת אח</footer></blockquote>
-    <blockquote class="sg-q rv"><p>מי כאן? מי הולך? מי נשאר? איפה אמא? היא בעצם מנסה לעשות סדר בעולם שהפך כרגע לפחות צפוי עבורה.</p><footer>תשובה לאמא בקהילה, 12.8.2026, אחרי לידת אח</footer></blockquote>
-    <blockquote class="sg-q rv"><p>אם היא מתעוררת כרגע ומחפשת אתכם, הייתי מנסה לראות את זה כחלק מאותו צורך בביטחון ולא כמשהו שהיא "עושה דווקא".</p><footer>תשובה לאמא בקהילה, 12.8.2026, על התעוררויות בלילה</footer></blockquote>
-    <blockquote class="sg-q rv"><p>כשאנחנו מגיעות עם יותר שקט פנימי, גם להם קל יותר להאמין שיהיה בסדר.</p><footer>מסר שבועי לקהילה, 29.8.2026, על הסתגלות לגן</footer></blockquote>
-    <blockquote class="sg-q rv"><p>הכנה טובה לא נועדה למנוע את הקושי. היא עוזרת לילד לדעת מה עומד לקרות, להיות חלק מהשינוי – ולנו להישאר יציבים גם כשהוא מגלה שלא כל כך קל לו.</p><footer>פינת הסיפור האישי, 5.10.2026, על פרידה ממוצץ</footer></blockquote>
-  </div>
+  <ul class="sg-quotes">
+    <li class="sg-q rv"><span class="si"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24 24 9l16 15" fill="none" stroke="#B4694E" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 22v16a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2V22" fill="#F6E9E1" stroke="#B4694E" stroke-width="3.2" stroke-linejoin="round"/><rect x="20.5" y="28" width="7" height="12" rx="1.5" fill="#7A8B6F"/></svg></span><p>הם צריכים לדעת שיש להם מקום בטוח לחזור אליו.</p></li>
+    <li class="sg-q rv"><span class="si"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="15" cy="20" r="7.5" fill="#B4694E"/><circle cx="25" cy="15.5" r="9.5" fill="#B4694E"/><circle cx="34" cy="21" r="7" fill="#B4694E"/><rect x="8" y="19" width="33" height="10" rx="5" fill="#B4694E"/><path d="M27 30l-8 9.5h5.4l-3 7.5 10.4-11.5h-5.4l4-5.5z" fill="#8A4A37"/><circle cx="13.5" cy="36" r="2.2" fill="#7A8B6F"/><circle cx="36" cy="35" r="2.2" fill="#7A8B6F"/></svg></span><p>לפעמים זו פשוט הדרך של הילדים לעבד שינוי.</p></li>
+    <li class="sg-q rv"><span class="si"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="11" width="32" height="29" rx="6" fill="#F6E9E1"/><rect x="8" y="11" width="32" height="9" rx="6" fill="#B4694E"/><rect x="14" y="6" width="3.4" height="9" rx="1.7" fill="#7A8B6F"/><rect x="30.6" y="6" width="3.4" height="9" rx="1.7" fill="#7A8B6F"/><path class="an-pop" style="transform-origin:24px 30px" d="M18 30l4 4 8-8" fill="none" stroke="#7A8B6F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p>לשמור ככל האפשר על עוגנים קבועים וצפויים.</p></li>
+    <li class="sg-q rv"><span class="si"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="an-sway" style="transform-origin:16px 24px"><circle cx="16" cy="15" r="6.5" fill="#B4694E"/><path d="M5.5 40c0-6 4.7-10.5 10.5-10.5S26.5 34 26.5 40v2h-21z" fill="#B4694E"/></g><g><circle cx="33" cy="18.5" r="5.5" fill="#7A8B6F"/><path d="M24 40c0-5 4-9 9-9s9 4 9 9v2H24z" fill="#7A8B6F"/></g></svg></span><p>מי כאן? מי הולך? מי נשאר? איפה אמא?</p></li>
+    <li class="sg-q rv"><span class="si"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 21c-.4 0-.8-.15-1.1-.44C6.7 16.9 3 13.6 3 9.9 3 6.9 5.3 4.6 8.2 4.6c1.5 0 2.9.66 3.8 1.72.9-1.06 2.3-1.72 3.8-1.72 2.9 0 5.2 2.3 5.2 5.3 0 3.7-3.7 7-7.9 10.66-.3.29-.7.44-1.1.44z" fill="#B4694E" transform="translate(3.5 6) scale(1.18)"/><path d="M12 21c-.4 0-.8-.15-1.1-.44C6.7 16.9 3 13.6 3 9.9 3 6.9 5.3 4.6 8.2 4.6c1.5 0 2.9.66 3.8 1.72.9-1.06 2.3-1.72 3.8-1.72 2.9 0 5.2 2.3 5.2 5.3 0 3.7-3.7 7-7.9 10.66-.3.29-.7.44-1.1.44z" fill="#7A8B6F" stroke="#F6E9E1" stroke-width="2.4" transform="translate(23.5 21) scale(.78)"/></svg></span><p>כשאנחנו מגיעות עם יותר שקט פנימי, גם להם קל יותר להאמין שיהיה בסדר.</p></li>
+    <li class="sg-q rv"><span class="si"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="9" fill="#B4694E"/><g class="an-tick" style="transform-origin:24px 24px" stroke="#7A8B6F" stroke-width="3.2" stroke-linecap="round"><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11.3 11.3l3.5 3.5M33.2 33.2l3.5 3.5M11.3 36.7l3.5-3.5M33.2 14.8l3.5-3.5"/></g></svg></span><p>הכנה טובה לא נועדה למנוע את הקושי.</p></li>
+  </ul>
+  <p class="sg-src" data-new>מתוך מה שכתבתי לקהילה על הסתגלות לגן, לידת אח ופרידה ממוצץ</p>
   <div class="cnext rv">
     <h2>מאות הורים לצמודים כבר בקהילה</h2>
     <p>״אמאל׳ה צמודים״ היא קהילת וואטסאפ להורים שמגדלים ילדים בהפרש קטן. זה המקום לקבל כלים, לשאול, לשתף ולהכיר הורים שמבינים את המציאות הזאת מקרוב.</p>
@@ -126,30 +134,18 @@ body.sg-marks [data-new]{outline:2px dashed #C9962B;outline-offset:3px;backgroun
     <p class="btn-note">ההצטרפות ללא עלות, ואפשר לבחור לאילו מהקבוצות להצטרף.</p>
   </div>
   <h2 class="sg-h" data-new>לקרוא כשיש רגע</h2>
-  <div class="sg-grid">
-    <a class="sg-card rv" href="visut-regashi.html"><span class="si"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="an-pop" style="transform-origin:24px 22px" d="M9 12.5A3.5 3.5 0 0 1 12.5 9h23a3.5 3.5 0 0 1 3.5 3.5v16a3.5 3.5 0 0 1-3.5 3.5H22l-8.5 7v-7h-1A3.5 3.5 0 0 1 9 28.5z" fill="#F6E9E1"/><rect x="15" y="16" width="18" height="3.4" rx="1.7" fill="#B4694E"/><rect x="15" y="23" width="12" height="3.4" rx="1.7" fill="#7A8B6F"/></svg></span><span><h3>ויסות רגשי אצל ילדים: 5 דברים שאפשר ללמד כבר בגיל הרך</h3><p>ויסות רגשי אצל ילדים נבנה בתוך הרגעים הקטנים של היומיום. חמישה דברים שאפשר להתחיל ללמד כבר בגיל הרך: להגיד מה מרגישים, לשמוע ״לא״, לקחת אחריות ולכעוס בלי לפגוע. מאת שקמה דגרי.</p></span></a>
-    <a class="sg-card rv" href="hardamot-tzmudim.html"><span class="si"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 8a16 16 0 1 0 10 28A13 13 0 0 1 30 8z" fill="#B4694E"/><circle cx="35" cy="13" r="2.2" fill="#7A8B6F"/><circle cx="40" cy="21" r="1.6" fill="#7A8B6F"/></svg></span><span><h3>הרדמות בדאבל: איך מרדימים לבד שני קטנטנים?</h3><p>אחד כבר משפשף עיניים, השני עוד משחק. מי נרדם קודם, איך מכינים את הילד שלא הולך לישון עדיין, ומה עושים אם השני צריך אותך באמצע ההרדמה. מאת שקמה דגרי, מדריכת הורים לגיל הרך.</p></span></a>
-    <a class="sg-card rv" href="maavarim-tzmudim.html"><span class="si"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="11" width="32" height="29" rx="6" fill="#F6E9E1"/><rect x="8" y="11" width="32" height="9" rx="6" fill="#B4694E"/><rect x="14" y="6" width="3.4" height="9" rx="1.7" fill="#7A8B6F"/><rect x="30.6" y="6" width="3.4" height="9" rx="1.7" fill="#7A8B6F"/><path class="an-pop" style="transform-origin:24px 30px" d="M18 30l4 4 8-8" fill="none" stroke="#7A8B6F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><h3>מעברים ופרידות אצל צמודים</h3><p>פרידה ממוצץ, מעבר חדר או כניסה לגן: בכל שינוי הילד נפרד ממשהו מוכר. איך יודעים מתי להתקדם ומתי לתת עוד זמן, כמה לחכות בין שינויים גדולים, ולמה אצל צמודים בודקים כל אחד בנפרד. מאת שקמה דגרי, מדריכת הורים לגיל הרך.</p></span></a>
-    <a class="sg-card rv" href="hitnahaguyot-tzmudim.html"><span class="si"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="an-tug" style="transform-origin:24px 24px" d="M11 17c6-6 12 8 18 2s10-4 10-4" stroke="#B4694E" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M9 31c6-6 12 8 18 2s10-4 10-4" stroke="#7A8B6F" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/></svg></span><span><h3>התנהגויות אצל צמודים ואיך להגיב אליהן</h3><p>חמש סיטואציות שחוזרות כמעט בכל בית עם שני ילדים קטנים: הוא רוצה את מה שיש לאחיו, נדחף כשאחיו עליכם, מציק, צועק או רוצה שתעשו הכול בשבילו. מה לעשות ומה להגיד. מאת שקמה דגרי.</p></span></a>
-  </div>
+  <ul class="sg-reads">
+    <li><a href="visut-regashi.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="an-pop" style="transform-origin:24px 22px" d="M9 12.5A3.5 3.5 0 0 1 12.5 9h23a3.5 3.5 0 0 1 3.5 3.5v16a3.5 3.5 0 0 1-3.5 3.5H22l-8.5 7v-7h-1A3.5 3.5 0 0 1 9 28.5z" fill="#F6E9E1"/><rect x="15" y="16" width="18" height="3.4" rx="1.7" fill="#B4694E"/><rect x="15" y="23" width="12" height="3.4" rx="1.7" fill="#7A8B6F"/></svg><span>ויסות רגשי אצל ילדים: 5 דברים שאפשר ללמד כבר בגיל הרך</span><span class="ar" aria-hidden="true">←</span></a></li>
+    <li><a href="hardamot-tzmudim.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 8a16 16 0 1 0 10 28A13 13 0 0 1 30 8z" fill="#B4694E"/><circle cx="35" cy="13" r="2.2" fill="#7A8B6F"/><circle cx="40" cy="21" r="1.6" fill="#7A8B6F"/></svg><span>הרדמות בדאבל: איך מרדימים לבד שני קטנטנים?</span><span class="ar" aria-hidden="true">←</span></a></li>
+    <li><a href="maavarim-tzmudim.html"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="11" width="32" height="29" rx="6" fill="#F6E9E1"/><rect x="8" y="11" width="32" height="9" rx="6" fill="#B4694E"/><rect x="14" y="6" width="3.4" height="9" rx="1.7" fill="#7A8B6F"/><rect x="30.6" y="6" width="3.4" height="9" rx="1.7" fill="#7A8B6F"/><path class="an-pop" style="transform-origin:24px 30px" d="M18 30l4 4 8-8" fill="none" stroke="#7A8B6F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>מעברים ופרידות אצל צמודים</span><span class="ar" aria-hidden="true">←</span></a></li>
+    <li><a href="hitnahaguyot-tzmudim.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="an-tug" style="transform-origin:24px 24px" d="M11 17c6-6 12 8 18 2s10-4 10-4" stroke="#B4694E" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M9 31c6-6 12 8 18 2s10-4 10-4" stroke="#7A8B6F" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/></svg><span>התנהגויות אצל צמודים ואיך להגיב אליהן</span><span class="ar" aria-hidden="true">←</span></a></li>
+  </ul>
 
   <div class="guide-intro rv">
     <span class="kicker">המדריך המלא</span>
     <h2>וכששניהם צריכים אותך יחד?</h2>
     <p>במדריך ״הורות בדאבל״ תלמדי להבין מה כל ילד באמת צריך ולתת מענה גם כששניהם צריכים אותך, <b>עם יותר בהירות ופחות ניחושים ואשמה.</b></p>
     <a class="btn" href="double.html">להכיר את ״הורות בדאבל״</a>
-  </div>
-  <div class="csec rv" style="background:var(--warm-soft);border-color:#EBD9CC">
-    <div class="aut">
-      <img src="assets/shikma.jpg" alt="שקמה דגרי" loading="lazy">
-      <div class="tx">
-        <p class="eyeb">אם עוד לא הכרנו</p>
-        <h2 style="margin-top:0">שקמה דגרי</h2>
-        <p>אני שקמה דגרי, מדריכת הורים ויועצת שינה מוסמכת לגיל הרך, בוגרת מצטיינת בהכשרות להדרכת הורים ולייעוץ שינה בגישה ההוליסטית, ואמא לצמודים בהפרש של שנה וחודש.</p>
-        <p>מתוך החיים עם שני קטנטנים והעבודה עם משפחות יצרתי את שיטת ״הורות בדאבל״, דרך שעוזרת להבין מה כל ילד צריך ולדעת איך להגיב גם כששניהם צריכים אתכם יחד.</p>
-        <p>אני בעלת תואר ראשון במדעי ההתנהגות ותואר שני בייעוץ ארגוני, ומנהלת את קהילת ״אמאל׳ה צמודים״, שבה חברים מאות הורים. <a href="index.html#about">עוד עליי</a> · <a href="livuy.html">הליווי האישי</a></p>
-      </div>
-    </div>
   </div>
 </div>
 

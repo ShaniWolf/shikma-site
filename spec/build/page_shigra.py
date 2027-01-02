@@ -24,15 +24,14 @@ _c = I.index('id="community"')
 COMM_H = strip(re.search(r'<h2>(.*?)</h2>', I[_c:]).group(1))
 COMM_P = re.findall(r'<p>(.*?)</p>', I[_c:I.index('<div class="steps groups">', _c)], re.S)
 
-# משפטים של שקמה, מילה במילה. (טקסט, על מה נכתב במקור)
+# משפטים קצרים של שקמה, מילה במילה (אייקון, משפט, מקור). המקור לא מוצג ליד כל משפט, רק בשורה אחת מתחת.
 HERS = [
- ('בתקופות של שינוי, הילדים שלנו לא צריכים שנהיה מושלמים. הם צריכים לדעת שיש להם מקום בטוח לחזור אליו.', 'מסר שבועי לקהילה, 5.9.2026, על הסתגלות לגן'),
- ('אם פתאום בימים האלה יש יותר בכי, יותר היצמדות, יותר התפרצויות או יותר צורך בכן... לפעמים זו פשוט הדרך של הילדים לעבד שינוי.', 'מסר שבועי לקהילה, 5.9.2026, על הסתגלות לגן'),
- ('בעיקר הייתי מנסה עכשיו לא לשנות עוד דברים אם לא חייבים, לשמור ככל האפשר על עוגנים קבועים וצפויים, ולהמשיך לתת זמן להסתגל.', 'תשובה לאמא בקהילה, 12.8.2026, אחרי לידת אח'),
- ('מי כאן? מי הולך? מי נשאר? איפה אמא? היא בעצם מנסה לעשות סדר בעולם שהפך כרגע לפחות צפוי עבורה.', 'תשובה לאמא בקהילה, 12.8.2026, אחרי לידת אח'),
- ('אם היא מתעוררת כרגע ומחפשת אתכם, הייתי מנסה לראות את זה כחלק מאותו צורך בביטחון ולא כמשהו שהיא "עושה דווקא".', 'תשובה לאמא בקהילה, 12.8.2026, על התעוררויות בלילה'),
- ('כשאנחנו מגיעות עם יותר שקט פנימי, גם להם קל יותר להאמין שיהיה בסדר.', 'מסר שבועי לקהילה, 29.8.2026, על הסתגלות לגן'),
- ('הכנה טובה לא נועדה למנוע את הקושי. היא עוזרת לילד לדעת מה עומד לקרות, להיות חלק מהשינוי – ולנו להישאר יציבים גם כשהוא מגלה שלא כל כך קל לו.', 'פינת הסיפור האישי, 5.10.2026, על פרידה ממוצץ'),
+ ('home', 'הם צריכים לדעת שיש להם מקום בטוח לחזור אליו.', 'מסר שבועי 5.9.2026, הסתגלות לגן'),
+ ('storm', 'לפעמים זו פשוט הדרך של הילדים לעבד שינוי.', 'מסר שבועי 5.9.2026, הסתגלות לגן'),
+ ('calendar', 'לשמור ככל האפשר על עוגנים קבועים וצפויים.', 'תשובה לאמא 12.8.2026, אחרי לידת אח'),
+ ('two', 'מי כאן? מי הולך? מי נשאר? איפה אמא?', 'תשובה לאמא 12.8.2026, אחרי לידת אח'),
+ ('hearts', 'כשאנחנו מגיעות עם יותר שקט פנימי, גם להם קל יותר להאמין שיהיה בסדר.', 'מסר שבועי 29.8.2026, הסתגלות לגן'),
+ ('sun', 'הכנה טובה לא נועדה למנוע את הקושי.', 'פינת הסיפור האישי 5.10.2026, פרידה ממוצץ'),
 ]
 
 GIFTS = [('both-now.html', 'list'), ('rush-hour.html', 'clock'), ('quiz.html', 'frame'), ('lev.html', 'heart')]
@@ -57,20 +56,28 @@ body.sg-marks [data-new]{outline:2px dashed #C9962B;outline-offset:3px;backgroun
 .sg-miss{background:#FFF6DA;border:2px dashed #C9962B;border-radius:20px;padding:20px 22px;margin:26px 0}
 .sg-miss h2{margin:0 0 8px;font-size:1.15rem}
 .sg-miss ul{margin:8px 0 0;padding-inline-start:20px;line-height:1.8}
-.sg-quotes{display:grid;gap:14px;margin:12px 0 30px}
-@media(min-width:720px){.sg-quotes{grid-template-columns:1fr 1fr}}
-.sg-q{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 22px 16px;margin:0}
-.sg-q p{font-family:'Varela Round',sans-serif;font-size:1.08rem;line-height:1.65;color:var(--warm-deep);margin:0 0 10px}
-.sg-q footer{font-size:.8rem;color:var(--soft);background:none;padding:0;margin:0}
-.sg-grid{display:grid;gap:14px;margin:12px 0 30px}
-@media(min-width:720px){.sg-grid{grid-template-columns:1fr 1fr}}
-.sg-card{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;text-decoration:none;color:inherit;transition:transform .18s ease,box-shadow .18s ease}
-.sg-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(58,49,40,.08)}
-.sg-card .si{flex:none;display:flex;width:46px;height:46px;border-radius:14px;background:var(--warm-soft);align-items:center;justify-content:center}
-.sg-card .si svg{width:28px;height:28px}
-.sg-card h3{margin:0 0 4px;font-size:1.05rem;line-height:1.45;color:var(--ink)}
-.sg-card p{margin:0;font-size:.9rem;line-height:1.65;color:#6E5D4E}
-.sg-card .free{display:inline-block;font-size:.75rem;background:var(--green-soft);color:#5C6B52;border-radius:99px;padding:1px 10px;margin-bottom:6px}
+.sg-quotes{display:grid;grid-template-columns:1fr 1fr;gap:30px 18px;margin:22px 0 10px;padding:0;list-style:none}
+@media(min-width:760px){.sg-quotes{grid-template-columns:repeat(3,1fr);gap:40px 28px}}
+.sg-q{text-align:center;margin:0;padding:0}
+.sg-q .si,.sg-gift .si{display:flex;width:72px;height:72px;margin:0 auto 12px;align-items:center;justify-content:center;background:var(--warm-soft);border-radius:58% 42% 55% 45%/48% 56% 44% 52%}
+.sg-q:nth-child(2n) .si,.sg-gift:nth-child(2n) .si{background:var(--green-soft);border-radius:44% 56% 42% 58%/55% 45% 55% 45%}
+.sg-q .si svg,.sg-gift .si svg{width:38px;height:38px}
+.sg-q p{font-family:'Varela Round',sans-serif;font-size:1.12rem;line-height:1.5;color:var(--warm-deep);margin:0;text-wrap:balance}
+@media(min-width:760px){.sg-q p{font-size:1.25rem}}
+.sg-src{text-align:center;font-size:.82rem;color:var(--soft);margin:18px 0 34px}
+.sg-gifts{display:grid;grid-template-columns:1fr 1fr;gap:26px 16px;margin:18px 0 34px}
+@media(min-width:760px){.sg-gifts{grid-template-columns:repeat(4,1fr)}}
+.sg-gift{text-align:center;text-decoration:none;color:inherit;display:block}
+.sg-gift .si{width:84px;height:84px;transition:transform .2s ease}
+.sg-gift:hover .si{transform:scale(1.07) rotate(-4deg)}
+.sg-gift h3{margin:0 0 6px;font-size:1.02rem;line-height:1.4;color:var(--ink);text-wrap:balance}
+.sg-gift .go{font-size:.86rem;color:var(--warm-deep);text-decoration:underline;text-underline-offset:3px}
+.sg-reads{list-style:none;margin:10px 0 34px;padding:0}
+.sg-reads li{border-bottom:1px solid var(--line)}
+.sg-reads a{display:flex;gap:12px;align-items:center;padding:14px 2px;text-decoration:none;color:var(--ink);font-size:1.02rem;line-height:1.45}
+.sg-reads a:hover{color:var(--warm-deep)}
+.sg-reads svg{flex:none;width:26px;height:26px}
+.sg-reads .ar{margin-inline-start:auto;color:var(--warm)}
 .kpop,.kbub,.hch{display:none !important}
 </style>
 '''
@@ -97,16 +104,16 @@ html += '''  <div class="sg-miss">
   </div>
 ''' % ''.join('<li>%s</li>' % m for m in MISSING)
 
-html += '  <h2 class="sg-h"%s>דברים קטנים שיכולים לעזור עכשיו</h2>\n  <p class="sg-sub"%s>בלי עלות. בוחרים את מה שהכי קרוב לרגע שלכם.</p>\n  <div class="sg-grid">\n' % (N, N)
+html += '  <h2 class="sg-h"%s>דברים קטנים שיכולים לעזור עכשיו</h2>\n  <p class="sg-sub"%s>בלי עלות. בוחרים את מה שהכי קרוב לרגע שלכם.</p>\n  <div class="sg-gifts">\n' % (N, N)
 for f, ic in GIFTS:
     h, d = h1_and_desc(f)
-    html += '    <a class="sg-card rv" href="%s"><span class="si">%s</span><span><span class="free">מתנה</span><h3>%s</h3><p>%s</p></span></a>\n' % (f, ICON[ic], h, d)
+    html += '    <a class="sg-gift rv" href="%s"><span class="si">%s</span><h3>%s</h3><span class="go"%s>לקבל במתנה</span></a>\n' % (f, ICON[ic], h, N)
 html += '  </div>\n'
 
-html += '  <h2 class="sg-h"%s>דברים שכתבתי על תקופות של שינוי</h2>\n  <div class="sg-quotes">\n' % N
-for q, src in HERS:
-    html += '    <blockquote class="sg-q rv"><p>%s</p><footer>%s</footer></blockquote>\n' % (q, src)
-html += '  </div>\n'
+html += '  <h2 class="sg-h"%s>דברים שכתבתי על תקופות של שינוי</h2>\n  <ul class="sg-quotes">\n' % N
+for ic, q, src in HERS:
+    html += '    <li class="sg-q rv"><span class="si">%s</span><p>%s</p></li>\n' % (ICON[ic], q)
+html += '  </ul>\n  <p class="sg-src"%s>מתוך מה שכתבתי לקהילה על הסתגלות לגן, לידת אח ופרידה ממוצץ</p>\n' % N
 
 html += '''  <div class="cnext rv">
     <h2>%s</h2>
@@ -115,11 +122,11 @@ html += '''  <div class="cnext rv">
   </div>
 ''' % (COMM_H, p(*COMM_P), WA_GROUP)
 
-html += '  <h2 class="sg-h"%s>לקרוא כשיש רגע</h2>\n  <div class="sg-grid">\n' % N
+html += '  <h2 class="sg-h"%s>לקרוא כשיש רגע</h2>\n  <ul class="sg-reads">\n' % N
 for f, ic in READS:
     h, d = h1_and_desc(f)
-    html += '    <a class="sg-card rv" href="%s"><span class="si">%s</span><span><h3>%s</h3><p>%s</p></span></a>\n' % (f, ICON[ic], h, d)
-html += '  </div>\n'
+    html += '    <li><a href="%s">%s<span>%s</span><span class="ar" aria-hidden="true">←</span></a></li>\n' % (f, ICON[ic], h)
+html += '  </ul>\n'
 
 html += '''
   <div class="guide-intro rv">
@@ -129,7 +136,6 @@ html += '''
     <a class="btn" href="double.html">להכיר את ״הורות בדאבל״</a>
   </div>
 '''
-html += bio_box()
 html += '</div>\n' + footer() + CLICK_JS.replace('</body>', '').replace('</html>', '')
 html += '''<script>
 (function(){var b=document.getElementById('sgmarks');
