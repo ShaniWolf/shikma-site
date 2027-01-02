@@ -184,7 +184,7 @@ def footer(home=False):
       </div>
     </div>
     <div class="f-bottom">
-      <div class="f-copy">© 2026 שקמה דגרי · כל הזכויות שמורות</div>
+      <div class="f-copy">© 2027 שקמה דגרי · כל הזכויות שמורות</div>
       <div class="f-legal">
         <a href="terms.html">תנאי השימוש, הרכישה, האספקה והביטולים</a>
         <a href="privacy.html">מדיניות הפרטיות</a>
