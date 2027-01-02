@@ -27,7 +27,7 @@ PERSON_LD = {
   "jobTitle": "מדריכת הורים לגיל הרך, התמחות בילדים צמודים",
   "description": "מדריכת הורים ויועצת שינה מוסמכת לגיל הרך, יוצרת שיטת ״הורות בדאבל״. בעלת תואר ראשון במדעי ההתנהגות ותואר שני בייעוץ ארגוני, אמא לצמודים בהפרש שנה וחודש, מלווה משפחות שמגדלות ילדים בהפרש של עד שנתיים.",
   "url": "https://imale.co",
-  "sameAs": ["https://www.instagram.com/shikma_dagary", "https://www.facebook.com/share/1GxCUn8s5S/", "https://www.tiktok.com/@shikma_dagary", "https://www.linkedin.com/in/shikma-dagary"],
+  "sameAs": ["https://www.instagram.com/shikma_dagary_parenting/", "https://www.facebook.com/share/1GxCUn8s5S/", "https://www.tiktok.com/@shikma_dagary", "https://www.linkedin.com/in/shikma-dagary"],
   "image": "https://imale.co/assets/shikma.jpg",
   "knowsAbout": ["הדרכת הורים", "ילדים צמודים", "טנטרומים", "הצבת גבולות בגיל הרך", "הכנה לאח חדש", "ייעוץ שינה לגיל הרך"]
 }

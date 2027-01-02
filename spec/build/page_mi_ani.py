@@ -95,7 +95,7 @@ body.ma-marks [data-new]{outline:2px dashed #C9962B;outline-offset:3px;backgroun
 
 PERSON = {"@type": "Person", "@id": "https://imale.co/#shikma", "name": "שקמה דגרי", "jobTitle": TAG, "url": "https://imale.co/",
           "image": "https://imale.co/assets/shikma.jpg", "description": strip(BIO[0]),
-          "sameAs": ["https://www.instagram.com/shikma_dagary", "https://www.facebook.com/share/1GxCUn8s5S/",
+          "sameAs": ["https://www.instagram.com/shikma_dagary_parenting/", "https://www.facebook.com/share/1GxCUn8s5S/",
                      "https://www.tiktok.com/@shikma_dagary", "https://www.linkedin.com/in/shikma-dagary"]}
 LD = [{"@context": "https://schema.org", "@type": "ProfilePage", "url": SITE + "mi-ani.html", "mainEntity": PERSON}]
 

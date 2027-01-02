@@ -89,6 +89,7 @@
   - שעת העומס: 199577372267119857
   - שאלון: 199585225455436936
   - קבוצה כללית ״הרשמה מהאתר״: 197876704109135140
+- אינסטגרם (מ-2.1.2027, שני): https://www.instagram.com/shikma_dagary_parenting/ (הוחלף בכל האתר, כולל הפוטר, הנתונים המובנים ו-common.py; הישן היה shikma_dagary).
 - קהילת וואטסאפ: https://chat.whatsapp.com/Fju9PGJPgFhL8h99M1mnX0. יומן לשיחת היכרות: https://calendar.app.google/Rqgzmeg3HPCNJg4cA
 
 ## פתוח / ממתין

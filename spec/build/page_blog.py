@@ -28,7 +28,7 @@ TODAY = '2026-10-29'
 BLOG = 'blog.html'
 # אותו Person בכל האתר (patch_seo_0101.py), כדי שבנייה מחדש לא תמחק את ה-@id
 SHIKMA_LD = {"@type": "Person", "name": "שקמה דגרי", "@id": "https://imale.co/#shikma", "url": "https://imale.co/",
-             "sameAs": ["https://www.instagram.com/shikma_dagary", "https://www.facebook.com/share/1GxCUn8s5S/",
+             "sameAs": ["https://www.instagram.com/shikma_dagary_parenting/", "https://www.facebook.com/share/1GxCUn8s5S/",
                         "https://www.tiktok.com/@shikma_dagary", "https://www.linkedin.com/in/shikma-dagary"]}
 
 # ───────────────────────── רכיבי תצוגה ─────────────────────────
