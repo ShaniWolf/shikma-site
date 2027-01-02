@@ -215,8 +215,16 @@ html += '''  <h2 class="b2-h"%(n)s>איך זה עובד?</h2>
   </ol>
 ''' % dict(n=N, book=ICON['book'], cal=ICON['calendar'], chat=ICON['chat'])
 
-# 6. המלצה אחת על שקמה עצמה, כצילום מסך
-html += '  <div class="b2-one">\n      %s\n  </div>\n' % liv('e')
+# 6. המלצות על העבודה האישית עם שקמה (מהליווי), כולן יחד ובנפרד מההמלצות על המדריך (סדר, 2.1.2027)
+html += '  <h2 class="b2-h"%s>אמהות שעבדו איתי אישית</h2>\n' % N
+html += '''    <div class="carousel" data-carousel aria-roledescription="carousel" aria-label="אמהות שעבדו איתי אישית">
+      <button class="car-btn prev" type="button" aria-label="הקודם">‹</button>
+      <div class="car-track">
+%s      </div>
+      <button class="car-btn next" type="button" aria-label="הבא">›</button>
+      <div class="car-dots" role="tablist"></div>
+    </div>
+''' % ''.join(slide(liv(x)) for x in 'aef')
 
 # 7. המתנה: המדריך
 html += '''  <div class="b2-gift">
@@ -244,7 +252,7 @@ html += '  <h2 class="b2-h"%s>על אילו רגעים מדובר?</h2>\n  <ul c
 html += ''.join('    <li class="rv"><span class="si">%s</span><span>%s</span></li>\n' % (ICON[i], t) for i, t in MOMENTS)
 html += '  </ul>\n'
 
-# 9. המלצות: על המדריך ועל העבודה עם שקמה
+# 9. המלצות: רק על המדריך
 html += '  <h2 class="b2-h">הורים מספרים</h2>\n'
 html += '''    <div class="carousel" data-carousel aria-roledescription="carousel" aria-label="הורים מספרים">
       <button class="car-btn prev" type="button" aria-label="הקודם">‹</button>
@@ -253,7 +261,7 @@ html += '''    <div class="carousel" data-carousel aria-roledescription="carouse
       <button class="car-btn next" type="button" aria-label="הבא">›</button>
       <div class="car-dots" role="tablist"></div>
     </div>
-''' % ''.join(slide(c) for c in (D_SLIDES[0], liv('a'), D_SLIDES[1], liv('f'), D_SLIDES[2], D_SLIDES[3]))
+''' % ''.join(slide(c) for c in D_SLIDES)
 
 # 10. תיבת הרכישה
 html += '''  <div class="cnext rv" id="buy">
