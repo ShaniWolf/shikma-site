@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""aten-lo-levad.html: טיוטה מוסתרת, ״כשהשגרה נשברת״ (שני, 2.1.2027, בזמן סבב מלחמה). ממתין לטקסט ולאישור של שקמה.
+"""lo-levad.html: טיוטה מוסתרת, ״כשהשגרה נשברת״ (שני, 2.1.2027, בזמן סבב מלחמה). ממתין לטקסט ולאישור של שקמה.
 המטרה: להיות שם בשביל ההורים כשהם בבית עם שני קטנטנים, ולהוביל למתנות החינמיות, לקהילה ולמדריך.
 noindex, לא במפת האתר, לא מקושר.
 **שקמה לא כתבה כלום על מלחמה, אזעקות או מרחב מוגן** (חיפוש ב-Drive, במייל ובאתר, 2.1.2027). לכן:
@@ -109,7 +109,7 @@ body.sg-marks [data-new]{outline:2px dashed #C9962B;outline-offset:3px;backgroun
 </style>
 '''
 
-html = head('כשהשגרה נשברת: שני קטנטנים בבית (טיוטה)', 'טיוטה לעיון, לא לפרסום.', 'aten-lo-levad.html', body_class='cpage')
+html = head('כשהשגרה נשברת: שני קטנטנים בבית (טיוטה)', 'טיוטה לעיון, לא לפרסום.', 'lo-levad.html', body_class='cpage')
 html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex, nofollow">', 1)
 html = html.replace('</head>', CSS + '</head>', 1)
 html += ('\n<div class="sg-draft"><span>טיוטה לשקמה. העמוד הזה לא פומבי ולא מקושר מהאתר. <a href="#le-shikma" style="color:#FFD9C4">מה חסר ממך, בסוף העמוד</a></span>'
@@ -174,4 +174,5 @@ b.addEventListener('click',function(){var on=document.body.classList.toggle('sg-
 </body>
 </html>
 '''
-write('aten-lo-levad.html', html)
+html = html.replace('https://imale.co/lo-levad.html', 'https://imale.co/lo-levad')  # כתובת קצרה בלי .html
+write('lo-levad.html', html)
