@@ -51,33 +51,58 @@ CSS = '''<style>
 .sg-draft{background:#3A3128;color:#fff;font-size:.86rem;padding:9px 14px;display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;justify-content:center;text-align:center}
 .sg-draft button{font:inherit;background:#F6E9E1;color:#3A3128;border:0;border-radius:99px;padding:5px 14px;cursor:pointer}
 body.sg-marks [data-new]{outline:2px dashed #C9962B;outline-offset:3px;background:#FFF6DA;border-radius:6px}
-.sg-h{margin:64px 0 6px}
-.sg-sub{margin:0 0 14px;color:#6E5D4E}
+.sg-hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#B4694E 0%,#8F4E37 100%);color:#fff;border-radius:32px;padding:38px 24px 34px;margin:10px 0 28px;text-align:center;box-shadow:0 22px 56px rgba(154,85,64,.3)}
+.sg-hero:before,.sg-hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08)}
+.sg-hero:before{width:260px;height:260px;top:-90px;inset-inline-start:-80px}
+.sg-hero:after{width:180px;height:180px;bottom:-70px;inset-inline-end:-50px}
+.sg-hero>*{position:relative;z-index:1}
+.sg-hero .polaroid{margin:0 auto 22px;width:190px;transform:rotate(-3deg)}
+.sg-hero .kick{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:4px 16px;font-size:.88rem;margin-bottom:14px}
+.sg-hero h1{color:#fff;font-size:clamp(2.6rem,11vw,4.4rem);line-height:1.05;margin:0 0 10px;letter-spacing:-.01em}
+.sg-hero .big{font-family:'Varela Round',sans-serif;font-size:clamp(1.35rem,5.2vw,1.9rem);line-height:1.3;margin:0 0 14px;color:#FFE9DC}
+.sg-hero .lead{color:#fff;opacity:.95;max-width:30em;margin:0 auto 22px;line-height:1.75}
+.sg-hero .btn{background:#fff;color:#8F4E37;font-size:1.08rem;padding:15px 30px;box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.sg-hero .btn:hover{background:#FFF3EC}
+.sg-hero .sec{display:block;margin-top:14px;color:#fff;font-size:.95rem;text-underline-offset:4px}
+@media(min-width:760px){.sg-hero{display:grid;grid-template-columns:auto 1fr;gap:10px 40px;align-items:center;text-align:start;padding:48px 48px}.sg-hero .polaroid{width:240px;margin:0;grid-row:1/span 6}.sg-hero .lead{margin-inline:0}}
+.sg-h{margin:56px 0 6px;font-size:clamp(1.6rem,5.5vw,2.1rem)}
+.sg-sub{margin:0 0 18px;color:#6E5D4E}
 .sg-miss{background:#FFF6DA;border:2px dashed #C9962B;border-radius:20px;padding:20px 22px;margin:26px 0}
 .sg-miss h2{margin:0 0 8px;font-size:1.15rem}
 .sg-miss ul{margin:8px 0 0;padding-inline-start:20px;line-height:1.8}
-.sg-quotes{display:grid;grid-template-columns:1fr;gap:0;margin:18px 0 0;padding:0;list-style:none}
-@media(min-width:760px){.sg-quotes{grid-template-columns:1fr 1fr;column-gap:44px}}
-.sg-q{display:flex;align-items:center;gap:16px;padding:16px 0;margin:0;border-bottom:1px solid var(--line)}
-.sg-q .si{flex:none;display:flex;width:52px;height:52px;align-items:center;justify-content:center;background:var(--warm-soft);border-radius:50%}
-.sg-q:nth-child(2n) .si{background:var(--green-soft)}
-.sg-q .si svg{width:28px;height:28px}
-.sg-q p{font-family:'Varela Round',sans-serif;font-size:1.08rem;line-height:1.5;color:var(--ink);margin:0}
-.sg-gift .si{display:flex;width:84px;height:84px;margin:0 auto 14px;align-items:center;justify-content:center;background:var(--warm-soft);border-radius:50%;transition:transform .2s ease}
-.sg-gift:nth-child(2n) .si{background:var(--green-soft)}
-.sg-gift .si svg{width:38px;height:38px}
-.sg-src{font-size:.82rem;color:var(--soft);margin:14px 0 64px}
-.sg-gifts{display:grid;grid-template-columns:1fr 1fr;gap:36px 20px;margin:28px 0 20px}
+.sg-gifts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 10px}
 @media(min-width:760px){.sg-gifts{grid-template-columns:repeat(4,1fr)}}
-.sg-gift{text-align:center;text-decoration:none;color:inherit;display:flex;flex-direction:column;align-items:center}
-.sg-gift:hover .si{transform:scale(1.06)}
-.sg-gift h3{margin:0 0 8px;flex:1;font-size:1.02rem;line-height:1.4;color:var(--ink);text-wrap:balance}
-.sg-gift .go{font-size:.86rem;color:var(--warm-deep);text-decoration:underline;text-underline-offset:3px}
-.sg-reads{list-style:none;margin:16px 0 64px;padding:0}
+.sg-gift{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;border-radius:26px;padding:24px 14px 18px;color:#3A3128;background:#F3DDD0;transition:transform .2s ease,box-shadow .2s ease}
+.sg-gift:nth-child(2){background:#DDE6D5}
+.sg-gift:nth-child(3){background:#F6E3B8}
+.sg-gift:nth-child(4){background:#EBCFC6}
+.sg-gift:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:0 16px 34px rgba(58,49,40,.14)}
+.sg-gift .si{display:flex;width:76px;height:76px;border-radius:50%;background:#fff;align-items:center;justify-content:center;margin-bottom:14px;box-shadow:0 6px 16px rgba(58,49,40,.08)}
+.sg-gift .si svg{width:42px;height:42px}
+.sg-gift h3{margin:0 0 14px;flex:1;font-size:1.08rem;line-height:1.35;color:#3A3128;text-wrap:balance}
+.sg-gift .go{background:#3A3128;color:#fff;border-radius:99px;padding:7px 16px;font-size:.88rem;font-weight:500}
+.sg-say{background:#3A3128;color:#fff;border-radius:32px;padding:34px 24px 26px;margin:56px 0 0}
+.sg-say h2{color:#fff;margin:0 0 6px;font-size:clamp(1.5rem,5.2vw,2rem)}
+.sg-top{font-family:'Varela Round',sans-serif;font-size:clamp(1.7rem,7vw,2.7rem);line-height:1.25;color:#FFD9C4;margin:18px 0 22px;text-wrap:balance}
+.sg-top:before{content:"״";display:block;font-size:3.2em;line-height:.6;color:#B4694E;margin-bottom:4px}
+.sg-quotes{display:grid;grid-template-columns:1fr;gap:0;margin:0;padding:0;list-style:none}
+@media(min-width:760px){.sg-say{padding:46px 48px 34px}.sg-quotes{grid-template-columns:1fr 1fr;column-gap:40px}}
+.sg-q{display:flex;align-items:center;gap:14px;padding:15px 0;margin:0;border-top:1px solid rgba(255,255,255,.14)}
+.sg-q .si{flex:none;display:flex;width:46px;height:46px;border-radius:50%;background:#fff;align-items:center;justify-content:center}
+.sg-q .si svg{width:26px;height:26px}
+.sg-q p{font-family:'Varela Round',sans-serif;font-size:1.1rem;line-height:1.45;color:#fff;margin:0}
+.sg-src{font-size:.8rem;color:rgba(255,255,255,.6);margin:16px 0 0}
+.sg-com{background:linear-gradient(160deg,#7E8F70 0%,#5F7054 100%);color:#fff;border-radius:32px;padding:38px 24px 30px;margin:28px 0 0;text-align:center;box-shadow:0 18px 44px rgba(95,112,84,.28)}
+.sg-com h2{color:#fff;font-size:clamp(1.7rem,6.5vw,2.5rem);line-height:1.2;margin:0 0 14px;text-wrap:balance}
+.sg-com p{color:#fff;opacity:.95;max-width:32em;margin:0 auto 12px;line-height:1.75}
+.sg-com .btn{background:#fff;color:#4F6046;font-size:1.08rem;padding:15px 30px;margin-top:10px}
+.sg-com .btn:hover{background:#F3F7EF}
+.sg-com .btn-note{color:#fff;opacity:.8}
+.sg-reads{list-style:none;margin:14px 0 40px;padding:0}
 .sg-reads li{border-bottom:1px solid var(--line)}
-.sg-reads a{display:flex;gap:12px;align-items:center;padding:14px 2px;text-decoration:none;color:var(--ink);font-size:1.02rem;line-height:1.45}
+.sg-reads a{display:flex;gap:12px;align-items:center;padding:15px 2px;text-decoration:none;color:var(--ink);font-size:1.06rem;line-height:1.45}
 .sg-reads a:hover{color:var(--warm-deep)}
-.sg-reads svg{flex:none;width:26px;height:26px}
+.sg-reads svg{flex:none;width:28px;height:28px}
 .sg-reads .ar{margin-inline-start:auto;color:var(--warm)}
 .kpop,.kbub,.hch{display:none !important}
 </style>
@@ -86,39 +111,36 @@ body.sg-marks [data-new]{outline:2px dashed #C9962B;outline-offset:3px;backgroun
 html = head('כשהשגרה נשברת: שני קטנטנים בבית (טיוטה)', 'טיוטה לעיון, לא לפרסום.', 'lo-levad.html', body_class='cpage')
 html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex, nofollow">', 1)
 html = html.replace('</head>', CSS + '</head>', 1)
-html += ('\n<div class="sg-draft"><span>טיוטה לשקמה. העמוד הזה לא פומבי ולא מקושר מהאתר.</span>'
+html += ('\n<div class="sg-draft"><span>טיוטה לשקמה. העמוד הזה לא פומבי ולא מקושר מהאתר. <a href="#miss" style="color:#FFD9C4">מה חסר ממך, בסוף העמוד</a></span>'
          '<button type="button" id="sgmarks" aria-pressed="false">לסמן מה לא שקמה כתבה</button></div>\n')
 html += header()
-html += '<div class="wrap" id="main">\n' + crumb('כשהשגרה נשברת')
+html += '<div class="wrap" id="main">\n' + crumb('אתן לא לבד')
 
-html += '''  <div class="hero">
-%s    <span class="badge"%s>לימים שבהם אין שגרה</span>
-    <h1%s>כשהשגרה נשברת, ושניהם בבית איתך</h1>
-    <p class="lead"%s>אספתי כאן את מה שיכול לעזור עכשיו: דברים קטנים לרגעים שבהם שניהם צריכים אותך, והקהילה שלנו, כדי שלא תהיי בזה לבד.</p>
+html += '''  <div class="sg-hero">
+    %s
+    <span class="kick"%s>לימים שבהם אין שגרה</span>
+    <h1%s>אתן לא לבד.</h1>
+    <p class="big"%s>אני כאן איתכן.</p>
+    <p class="lead"%s>שניהם בבית, השגרה נשברה, ואת צריכה להחזיק את כולם. אספתי כאן דברים קטנים שיכולים לעזור עכשיו, ואת הקהילה שלנו.</p>
+    <div><a class="btn" href="%s" target="_blank" rel="noopener">אני רוצה להצטרף לקהילה</a>
+    <a class="sec" href="#gifts"%s>או לקחת משהו קטן שיעזור עכשיו ↓</a></div>
   </div>
-''' % (pola_side('shk-sofa', 'שקמה על הספה עם יובל ותום'), N, N, N)
+''' % (polaroid('shk-sofa', 'שקמה על הספה עם יובל ותום'), N, N, N, N, WA_GROUP, N)
 
-html += '''  <div class="sg-miss">
-    <h2>שקמה, מה חסר כאן ממך</h2>
-    <p>עוד לא כתבת על מלחמה, אזעקות או ימים בבית, אז לא המצאנו. המשפטים למטה הם שלך, אבל כתבת אותם על הסתגלות לגן, לידת אח ופרידה ממוצץ. תבדקי אם הם מתאימים גם לכאן. ומה שיהפוך את העמוד הזה לשלך:</p>
-    <ul>%s</ul>
-  </div>
-''' % ''.join('<li>%s</li>' % m for m in MISSING)
-
-html += '  <h2 class="sg-h"%s>דברים קטנים שיכולים לעזור עכשיו</h2>\n  <p class="sg-sub"%s>בלי עלות. בוחרים את מה שהכי קרוב לרגע שלכם.</p>\n  <div class="sg-gifts">\n' % (N, N)
+html += '  <h2 class="sg-h" id="gifts"%s>דברים קטנים שיכולים לעזור עכשיו</h2>\n  <p class="sg-sub"%s>בלי עלות. בוחרים את מה שהכי קרוב לרגע שלכם.</p>\n  <div class="sg-gifts">\n' % (N, N)
 for f, ic in GIFTS:
     h, d = h1_and_desc(f)
     html += '    <a class="sg-gift rv" href="%s"><span class="si">%s</span><h3>%s</h3><span class="go"%s>לקבל במתנה</span></a>\n' % (f, ICON[ic], h, N)
 html += '  </div>\n'
 
-html += '  <h2 class="sg-h"%s>דברים שכתבתי על תקופות של שינוי</h2>\n  <ul class="sg-quotes">\n' % N
-for ic, q, src in HERS:
-    html += '    <li class="sg-q rv"><span class="si">%s</span><p>%s</p></li>\n' % (ICON[ic], q)
-html += '  </ul>\n  <p class="sg-src"%s>מתוך מה שכתבתי לקהילה על הסתגלות לגן, לידת אח ופרידה ממוצץ</p>\n' % N
+html += '  <div class="sg-say rv">\n    <h2%s>דברים שכתבתי על תקופות של שינוי</h2>\n    <p class="sg-top">%s</p>\n    <ul class="sg-quotes">\n' % (N, HERS[0][1])
+for ic, q, src in HERS[1:]:
+    html += '      <li class="sg-q"><span class="si">%s</span><p>%s</p></li>\n' % (ICON[ic], q)
+html += '    </ul>\n    <p class="sg-src"%s>מתוך מה שכתבתי לקהילה על הסתגלות לגן, לידת אח ופרידה ממוצץ</p>\n  </div>\n' % N
 
-html += '''  <div class="cnext rv">
+html += '''  <div class="sg-com rv">
     <h2>%s</h2>
-%s    <a class="btn green" href="%s" target="_blank" rel="noopener">אני רוצה להצטרף לקהילה</a>
+%s    <a class="btn" href="%s" target="_blank" rel="noopener">אני רוצה להצטרף לקהילה</a>
     <p class="btn-note">ההצטרפות ללא עלות, ואפשר לבחור לאילו מהקבוצות להצטרף.</p>
   </div>
 ''' % (COMM_H, p(*COMM_P), WA_GROUP)
@@ -137,6 +159,12 @@ html += '''
     <a class="btn" href="double.html">להכיר את ״הורות בדאבל״</a>
   </div>
 '''
+html += '''  <div class="sg-miss" id="miss">
+    <h2>שקמה, מה חסר כאן ממך</h2>
+    <p>עוד לא כתבת על מלחמה, אזעקות או ימים בבית, אז לא המצאנו. הכותרת ״אתן לא לבד. אני כאן איתכן.״ והפתיחה נכתבו כאן, והמשפטים בחלק הכהה הם שלך, אבל כתבת אותם על הסתגלות לגן, לידת אח ופרידה ממוצץ. תבדקי אם הם מתאימים גם לכאן. ומה שיהפוך את העמוד הזה לשלך:</p>
+    <ul>%s</ul>
+  </div>
+''' % ''.join('<li>%s</li>' % m for m in MISSING)
 html += '</div>\n' + footer() + CLICK_JS.replace('</body>', '').replace('</html>', '')
 html += '''<script>
 (function(){var b=document.getElementById('sgmarks');
