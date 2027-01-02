@@ -49,13 +49,13 @@ STORY = ['השבוע נפגשתי עם חברה לקפה.',
  'אבל אולי הייתי מרגישה קצת פחות אשמה בכל פעם שלא הצלחתי להגיע לשניהם מיד.']
 STORY_END = 'לפעמים אנחנו כל כך עסוקות בלנסות להתחלק שווה בשווה בין הילדים שלנו, שאנחנו שוכחות שהם בכלל לא צריכים מאיתנו את אותו הדבר. והוגן לא תמיד אומר שווה.'
 
-# משפטים מודגשים של שקמה מ״פינת הסיפור האישי״ (תאריך הסיפור ליד כל אחד)
-QUOTES = [('הוגן לא תמיד אומר שווה. אבל הוא כן אומר שאף אחד מהם לא צריך להיות זה שתמיד מוותר.', '11.11.26'),
- ('הכנה טובה לא נועדה למנוע את הקושי.', '5.10.26'),
- ('לפעמים הדרך הכי קצרה לשיתוף פעולה היא דווקא להפסיק להתעסק באיך לגרום לילד לעשות משהו, ולהתחיל להבין מה מקשה עליו לעשות אותו.', '23.12.26'),
- ('לא תמיד הבחירה שתביא הכי מהר לשקט היא הבחירה שאני רוצה לעשות.', '11.11.26'),
- ('לפעמים דווקא כשאנחנו מפסיקים למהר את הילדים שלנו, אנחנו מאפשרים להם למצוא את האומץ להתקדם בקצב שלהם.', '21.9.26'),
- ('לפעמים כדי לראות משהו אחר אצל הילדים שלנו, אנחנו לא צריכות שהם יתנהגו אחרת. אנחנו צריכות להסכים להסתכל עליהם קצת אחרת.', '9.12.26')]
+# משפטים קצרים של שקמה, מילה במילה, מ״פינת הסיפור האישי״ (אייקון, משפט, תאריך הסיפור). התאריך לא מוצג בעמוד.
+QUOTES = [('hearts', 'הוגן לא תמיד אומר שווה.', '16.12.26'),
+ ('calendar', 'הכנה טובה לא נועדה למנוע את הקושי.', '5.10.26'),
+ ('chat', 'לא תמיד צריך למהר לענות.', '25.11.26'),
+ ('two', 'אנחנו מגדלות אותם יחד, אבל גם בנפרד.', '18.11.26'),
+ ('home', 'הילדים שלנו לא רק גרים בבית שלנו. הם חלק ממנו.', '28.10.26'),
+ ('sun', 'אנחנו צריכות להסכים להסתכל עליהם קצת אחרת.', '9.12.26')]
 
 WAYS = [('double.html', 'book'), ('livuy.html', 'hand'), ('blog.html', 'chat')]
 
@@ -70,11 +70,16 @@ body.ma-marks [data-new]{outline:2px dashed #C9962B;outline-offset:3px;backgroun
 .ma-story p{line-height:1.85;margin:0 0 12px}
 .ma-story blockquote{margin:16px 0 0;padding:0 14px 0 0;border-right:4px solid var(--warm);font-family:'Varela Round',sans-serif;font-size:1.15rem;line-height:1.6;color:var(--warm-deep)}
 @media(min-width:760px){.ma-story{grid-template-columns:.6fr 1.4fr;padding:34px}.ma-story .ph{position:sticky;top:90px}}
-.ma-quotes{display:grid;gap:14px;margin:16px 0 34px}
-@media(min-width:720px){.ma-quotes{grid-template-columns:1fr 1fr}}
-.ma-q{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 22px 16px;margin:0}
-.ma-q p{font-family:'Varela Round',sans-serif;font-size:1.12rem;line-height:1.65;color:var(--warm-deep);margin:0 0 10px}
-.ma-q footer{font-size:.8rem;color:var(--soft);background:none;padding:0;margin:0}
+.ma-quotes{display:grid;grid-template-columns:1fr 1fr;gap:30px 18px;margin:22px 0 10px;padding:0;list-style:none}
+@media(min-width:760px){.ma-quotes{grid-template-columns:repeat(3,1fr);gap:40px 28px}}
+.ma-q{text-align:center;margin:0;padding:0}
+.ma-q .si{display:flex;width:72px;height:72px;margin:0 auto 12px;align-items:center;justify-content:center;background:var(--warm-soft);border-radius:58% 42% 55% 45%/48% 56% 44% 52%}
+.ma-q:nth-child(2n) .si{background:var(--green-soft);border-radius:44% 56% 42% 58%/55% 45% 55% 45%}
+.ma-q:nth-child(3n) .si{transform:rotate(-6deg)}
+.ma-q .si svg{width:38px;height:38px}
+.ma-q p{font-family:'Varela Round',sans-serif;font-size:1.12rem;line-height:1.5;color:var(--warm-deep);margin:0;text-wrap:balance}
+@media(min-width:760px){.ma-q p{font-size:1.25rem}}
+.ma-src{text-align:center;font-size:.82rem;color:var(--soft);margin:18px 0 34px}
 .ma-photos{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin:30px 0}
 .ma-photos .polaroid{width:170px}
 .ma-ways{display:grid;gap:14px;margin:16px 0 34px}
@@ -122,10 +127,10 @@ html += '''  <div class="ma-story rv">
   </div>
 ''' % (polaroid('shk-kitchen', 'שקמה דגרי עם הילדים במטבח', cls='r'), ''.join('      <p>%s</p>\n' % x for x in STORY), STORY_END)
 
-html += '  <h2 class="ma-h"%s>דברים שאני מאמינה בהם</h2>\n  <div class="ma-quotes">\n' % N
-for q, d in QUOTES:
-    html += '    <blockquote class="ma-q rv"><p>%s</p><footer>מתוך ״פינת הסיפור האישי״, %s</footer></blockquote>\n' % (q, d)
-html += '  </div>\n'
+html += '  <h2 class="ma-h"%s>דברים שאני מאמינה בהם</h2>\n  <ul class="ma-quotes">\n' % N
+for ic, q, d in QUOTES:
+    html += '    <li class="ma-q rv"><span class="si">%s</span><p>%s</p></li>\n' % (ICON[ic], q)
+html += '  </ul>\n  <p class="ma-src"%s>מתוך ״פינת הסיפור האישי״ שאני כותבת לקהילה</p>\n' % N
 
 html += '  <div class="ma-photos">%s%s%s</div>\n' % (polaroid('shk-sofa', 'שקמה על הספה עם יובל ותום'), polaroid('shk-grass', 'שקמה עם הילדים על הדשא', cls='r'), polaroid('shk-sunset', 'שקמה עם הילדים בשקיעה'))
 
