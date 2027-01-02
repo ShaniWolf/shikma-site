@@ -34,7 +34,7 @@ HERS = [
  ('sun', 'הכנה טובה לא נועדה למנוע את הקושי.', 'פינת הסיפור האישי 5.10.2026, פרידה ממוצץ'),
 ]
 
-GIFTS = [('both-now.html', 'list'), ('rush-hour.html', 'clock'), ('quiz.html', 'frame'), ('lev.html', 'heart')]
+GIFTS = [('both-now.html', 'list', 'אני צריכה את זה'), ('rush-hour.html', 'clock', 'להציל את הערב'), ('quiz.html', 'frame', 'בא לי לגלות'), ('lev.html', 'heart', 'שלחי לי, שקמה')]
 READS = [('visut-regashi.html', 'chat'), ('hardamot-tzmudim.html', 'moon'), ('maavarim-tzmudim.html', 'calendar'), ('hitnahaguyot-tzmudim.html', 'tug')]
 
 MISSING = [
@@ -80,7 +80,8 @@ body.sg-marks [data-new]{outline:2px dashed #C9962B;outline-offset:3px;backgroun
 .sg-gift .si{display:flex;width:76px;height:76px;border-radius:50%;background:#fff;align-items:center;justify-content:center;margin-bottom:14px;box-shadow:0 6px 16px rgba(58,49,40,.08)}
 .sg-gift .si svg{width:42px;height:42px}
 .sg-gift h3{margin:0 0 14px;flex:1;font-size:1.08rem;line-height:1.35;color:#3A3128;text-wrap:balance}
-.sg-gift .go{background:#3A3128;color:#fff;border-radius:99px;padding:7px 16px;font-size:.88rem;font-weight:500}
+.sg-gift .go{background:#3A3128;color:#fff;border-radius:99px;padding:9px 14px;font-size:.9rem;font-weight:500;white-space:nowrap;transition:background .2s ease}
+.sg-gift:hover .go{background:#8F4E37}
 .sg-say{background:#3A3128;color:#fff;border-radius:32px;padding:34px 24px 26px;margin:56px 0 0}
 .sg-say h2{color:#fff;margin:0 0 6px;font-size:clamp(1.5rem,5.2vw,2rem)}
 .sg-top{font-family:'Varela Round',sans-serif;font-size:clamp(1.7rem,7vw,2.7rem);line-height:1.25;color:#FFD9C4;margin:18px 0 22px;text-wrap:balance}
@@ -123,14 +124,14 @@ html += '''  <div class="sg-hero">
     <p class="big"%s>אני כאן איתכן.</p>
     <p class="lead"%s>שניהם בבית, השגרה נשברה, ואת צריכה להחזיק את כולם. אספתי כאן דברים קטנים שיכולים לעזור עכשיו, ואת הקהילה שלנו.</p>
     <div><a class="btn" href="%s" target="_blank" rel="noopener">אני רוצה להצטרף לקהילה</a>
-    <a class="sec" href="#gifts"%s>או לקחת משהו קטן שיעזור עכשיו ↓</a></div>
+    <a class="sec" href="#gifts"%s>או קודם משהו קטן שיציל לי את היום ↓</a></div>
   </div>
 ''' % (polaroid('shk-sofa', 'שקמה על הספה עם יובל ותום'), N, N, N, N, WA_GROUP, N)
 
 html += '  <h2 class="sg-h" id="gifts"%s>דברים קטנים שיכולים לעזור עכשיו</h2>\n  <p class="sg-sub"%s>בלי עלות. בוחרים את מה שהכי קרוב לרגע שלכם.</p>\n  <div class="sg-gifts">\n' % (N, N)
-for f, ic in GIFTS:
+for f, ic, go in GIFTS:
     h, d = h1_and_desc(f)
-    html += '    <a class="sg-gift rv" href="%s"><span class="si">%s</span><h3>%s</h3><span class="go"%s>לקבל במתנה</span></a>\n' % (f, ICON[ic], h, N)
+    html += '    <a class="sg-gift rv" href="%s"><span class="si">%s</span><h3>%s</h3><span class="go"%s>%s</span></a>\n' % (f, ICON[ic], h, N, go)
 html += '  </div>\n'
 
 html += '  <div class="sg-say rv">\n    <h2%s>דברים שכתבתי על תקופות של שינוי</h2>\n    <p class="sg-top">%s</p>\n    <ul class="sg-quotes">\n' % (N, HERS[0][1])
